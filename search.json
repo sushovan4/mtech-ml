@@ -1,0 +1,606 @@
+[
+  {
+    "objectID": "workshop/index.html",
+    "href": "workshop/index.html",
+    "title": "The evening",
+    "section": "",
+    "text": "Room: TBA (sent on December 9). Arrive a few minutes early, sit with your team (the team list arrives with the reading pack), and open your laptop.\nBring: a charged laptop and your Google account password. Power is available at every seat.",
+    "crumbs": [
+      "Workshop, Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#part-1-data-fast-and-two-readable-models-510625",
+    "href": "workshop/index.html#part-1-data-fast-and-two-readable-models-510625",
+    "title": "The evening",
+    "section": "Part 1 · Data, fast, and two readable models (5:10–6:25)",
+    "text": "Part 1 · Data, fast, and two readable models (5:10–6:25)\nWe work through this notebook together. Open it at 5:00 and choose File → Save a copy in Drive before you type anything.\n 10-guided.ipynb\n\nData, fast (5:10–5:35). The Module 2 machine data again, quickly, plus one column you should never let a model see.\nTwo readable models (5:35–6:25). A train/test split, a logistic regression read through its coefficients, a decision tree drawn and read, and the confusion matrix. Then why accuracy misled us, and how to fix that.",
+    "crumbs": [
+      "Workshop, Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#dinner-625640",
+    "href": "workshop/index.html#dinner-625640",
+    "title": "The evening",
+    "section": "Dinner (6:25–6:40)",
+    "text": "Dinner (6:25–6:40)\nPizza in the room.",
+    "crumbs": [
+      "Workshop, Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#part-2-team-lab-640730",
+    "href": "workshop/index.html#part-2-team-lab-640730",
+    "title": "The evening",
+    "section": "Part 2 · Team lab (6:40–7:30)",
+    "text": "Part 2 · Team lab (6:40–7:30)\nA new dataset, revealed at 6:40. Teams of three, one shared leaderboard, AI assistants allowed. The page appears here when the lab starts.",
+    "crumbs": [
+      "Workshop, Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#debrief-730800",
+    "href": "workshop/index.html#debrief-730800",
+    "title": "The evening",
+    "section": "Debrief (7:30–8:00)",
+    "text": "Debrief (7:30–8:00)\nScores on the hidden data, who overfit and why, and what to learn next.",
+    "crumbs": [
+      "Workshop, Dec 10"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html",
+    "href": "modules/04-two-models.html",
+    "title": "4 · The two models you will meet",
+    "section": "",
+    "text": "Machine learning has hundreds of models. On December 10 we use two, because both can be read: you can look at a fitted model and say, in an engineer’s words, what it has learned. When a model makes a call about a machine or a mine, someone has to be able to defend that call.\nBoth models here are classifiers: given a row of measurements, they predict a class (ok or failure, safe or hazardous).",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#decision-trees-read-as-a-picture",
+    "href": "modules/04-two-models.html#decision-trees-read-as-a-picture",
+    "title": "4 · The two models you will meet",
+    "section": "Decision trees: read as a picture",
+    "text": "Decision trees: read as a picture\nA decision tree is a flowchart of yes/no questions about the features:\n                    torque ≤ 65 N·m ?\n                  yes /           \\ no\n          torque ≤ 13 N·m ?     speed ≤ 1228 rpm ?\n           yes /    \\ no          yes /    \\ no\n        FAILURE      ok             ok     FAILURE\nTo predict, start at the top and follow the answers down to a leaf; the leaf’s majority class is the prediction. The tree above was fitted to the Module 2 machine data with at most two questions per prediction. It flags failure at very low torque, and at very high torque with high speed, the two ends of the scatter plot.\n\nUsing the tree above, what does it predict for a run at 10 N·m and 1800 rpm?\n\n\nFailure\n\n\nOk\n\n\nIt depends on the tool wear\n\n\n\nTorque ≤ 65? Yes. Torque ≤ 13? Yes. That leaf says failure. Speed is never asked on this path, and tool wear is never asked anywhere in this tree.\n\n\nHow it is fitted. At each box, the algorithm tries every feature and every threshold, and keeps the single question that best separates failures from ok runs. Then it repeats inside each branch.\nThe knob that matters is max_depth, the most questions in a row. A shallow tree is easy to read and may miss patterns. A deep tree can memorize the training data, which is Module 3’s overfitting again.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#logistic-regression-read-as-coefficients",
+    "href": "modules/04-two-models.html#logistic-regression-read-as-coefficients",
+    "title": "4 · The two models you will meet",
+    "section": "Logistic regression: read as coefficients",
+    "text": "Logistic regression: read as coefficients\nLogistic regression gives each feature a coefficient b_j and adds the features up:\n\\text{score} = b_0 + b_1 x_1 + b_2 x_2 + \\cdots\nThe score is turned into a probability of failure between 0 and 1 (by the S-shaped logistic function), and the model predicts failure when that probability is above 0.5.\nReading it:\n\nA positive coefficient means more of that feature raises the predicted risk; a negative one lowers it.\nIf the features are first standardized (each rescaled to mean 0 and spread 1), the coefficients are comparable: a longer bar means a stronger effect per typical change in that feature.\n\n\nIn a fitted logistic regression on standardized features, tool_wear_min has coefficient +0.8 and temp_gap_K has −0.8. Which reading is right?\n\n\nTool wear matters, but the temperature gap does not, because its coefficient is negative\n\n\nEqually strong effects, in opposite directions: more wear raises the risk, and a wider gap lowers it\n\n\nTool wear is 0.8 times as likely to cause failure\n\n\n\nThe sign gives the direction and the size gives the strength (per standard deviation, because the features were standardized). A negative coefficient is as informative as a positive one.\n\n\nWhat it cannot do is say “both ends are bad”. Each coefficient pushes in one direction only. If risk is high at low torque and at high torque, a single torque coefficient cannot capture both, though a tree can.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#side-by-side",
+    "href": "modules/04-two-models.html#side-by-side",
+    "title": "4 · The two models you will meet",
+    "section": "Side by side",
+    "text": "Side by side\n\n\n\n\n\n\n\n\n\nLogistic regression\nDecision tree\n\n\n\n\nYou read it as\none signed number per feature\na flowchart of questions\n\n\nCaptures\nsteady “more X, more risk” effects\nthresholds; both-ends patterns; interactions\n\n\nGoes wrong when\neffects are not one-directional\nit is allowed to grow too deep\n\n\nNeeds scaling to read\nyes, standardize first\nno\n\n\n\n\nRisk is high at very low torque and at very high torque. Which model can capture that?\n\n\nLogistic regression, with a large torque coefficient\n\n\nA decision tree\n\n\nNeither\n\n\n\nA tree can ask “torque ≤ 13?” and “torque &gt; 65?” on different branches. One logistic coefficient pushes one way only: more torque, more risk, or less risk, but not both.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#your-notebook",
+    "href": "modules/04-two-models.html#your-notebook",
+    "title": "4 · The two models you will meet",
+    "section": "Your notebook",
+    "text": "Your notebook\nFit both models to the machine data and read them. Three short exercises: follow the tree by hand, and read two coefficients. There is no form to submit.\n 04-two-models.ipynb",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#questions",
+    "href": "modules/04-two-models.html#questions",
+    "title": "4 · The two models you will meet",
+    "section": "Questions?",
+    "text": "Questions?\nAsk below. Your question and the answers stay with this page for everyone in the course. You need a free GitHub account to post. If you would rather not make one, email Atish Mitra, amitra@mtech.edu.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html",
+    "href": "modules/02-pandas.html",
+    "title": "2 · Pandas and a first look at data",
+    "section": "",
+    "text": "NumPy arrays are numbers in a grid. Real data have column names, mixed types (a product grade is a letter, not a number) and holes. Pandas handles all three. Its table is called a DataFrame.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#the-data-you-will-use",
+    "href": "modules/02-pandas.html#the-data-you-will-use",
+    "title": "2 · Pandas and a first look at data",
+    "section": "The data you will use",
+    "text": "The data you will use\nTen thousand runs of a milling machine, from a predictive-maintenance study.1 Each run records\n\n\n\n\n\n\n\ncolumn\nmeaning\n\n\n\n\nproduct_id, quality\nthe part being made, and its grade: L, M or H\n\n\nair_temp_K, process_temp_K\nair and process temperature (kelvin)\n\n\nspeed_rpm, torque_Nm\nspindle speed and torque\n\n\ntool_wear_min\nhow long the cutting tool has been in use\n\n\nfailure\n1 if the machine failed on this run, 0 if not\n\n\ntool_wear_failure … random_failure\nwhich kind of failure, if any",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#loading-and-looking",
+    "href": "modules/02-pandas.html#loading-and-looking",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Loading and looking",
+    "text": "Loading and looking\nimport pandas as pd\nmachines = pd.read_csv(\"https://www.smajhi.com/mtech-ml/data/machines.csv\")\n\nmachines.head()       # first five rows\nmachines.shape        # (10000, 13)\nmachines.info()       # every column: its type and how many values are present\nA column is pulled out by name, and a mask works just as in NumPy:\nmachines[\"torque_Nm\"]                         # one column (a \"Series\")\nmachines[\"torque_Nm\"].mean()                  # its mean\nfailed = machines[machines[\"failure\"] == 1]   # only the rows that failed\n\nWhat is machines[\"torque_Nm\"]?\n\n\nThe first torque reading\n\n\nThe whole torque column: 10,000 values, one per run\n\n\nThe average torque\n\n\n\nSquare brackets with a column name pull out that column, a pandas Series. Its .mean(), .median() and so on summarize it.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#missing-values",
+    "href": "modules/02-pandas.html#missing-values",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Missing values",
+    "text": "Missing values\nmachines.isna().sum()     # missing values per column\nisna() marks each missing cell True, and sum() counts them column by column, the same mask-and-count idea as in Module 1. Pandas skips missing values when it averages, but most models refuse to run on them, so on December 10 we decide what to do about them.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#summaries",
+    "href": "modules/02-pandas.html#summaries",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Summaries",
+    "text": "Summaries\nmachines.describe()                  # count, mean, spread, quartiles of every numeric column\nmachines[\"quality\"].value_counts()   # how many L, M and H\nmachines[\"failure\"].mean()           # mean of a 0/1 column = fraction of 1s = failure rate\n\nA 0/1 column holds [0, 0, 1, 0]. What does its .mean() tell you?\n\n\nNothing useful, since the values are categories\n\n\n0.25: a quarter of the rows are 1\n\n\n1: the most common value\n\n\n\nThe mean of a 0/1 column is the fraction of 1s. That is why machines[\"failure\"].mean() is the failure rate.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#one-groupby",
+    "href": "modules/02-pandas.html#one-groupby",
+    "title": "2 · Pandas and a first look at data",
+    "section": "One groupby",
+    "text": "One groupby\nThe most useful sentence in pandas is split by a column, summarize each group, put the results side by side:\nmachines.groupby(\"quality\")[\"failure\"].mean()\nThat one line gives the failure rate of each quality grade. Read it as “group the rows by quality; in each group, take the failure column; average it.”\n\nWhat does machines.groupby(\"quality\")[\"failure\"].mean() return?\n\n\nOne number, the overall failure rate\n\n\nThree numbers: the failure rate of L, of M and of H\n\n\nThe failed rows, sorted by quality\n\n\n\nSplit by quality (three groups), take failure in each, and average it: one failure rate per grade.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#two-plots",
+    "href": "modules/02-pandas.html#two-plots",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Two plots",
+    "text": "Two plots\nA plot should answer a question. The notebook asks two:\n\nDo failing machines run at higher torque? Overlay the torque histograms of failed and ok runs.\nWhere in the speed–torque plane do failures happen? A scatter plot colored by failure.\n\nThe second plot has a surprise in it. Look carefully, because it decides which model wins on December 10.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#your-notebook",
+    "href": "modules/02-pandas.html#your-notebook",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Your notebook",
+    "text": "Your notebook\nThree questions in the notebook are marked ★. Enter your three answers on the check-in form by Monday, December 7, 9 am. The form tells you at once whether each one is right.\n 02-pandas.ipynb",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#questions",
+    "href": "modules/02-pandas.html#questions",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Questions?",
+    "text": "Questions?\nAsk below. Your question and the answers stay with this page for everyone in the course. You need a free GitHub account to post. If you would rather not make one, email Atish Mitra, amitra@mtech.edu.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#footnotes",
+    "href": "modules/02-pandas.html#footnotes",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nS. Matzka, AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository (CC BY 4.0). The readings are synthetic but modeled on a real machine. We renamed the columns and blanked 149 readings at random, so there is something to find in Section 2 of the notebook. See Data and credits.↩︎",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "",
+    "text": "Self-study December 4–9 · Workshop Thursday, December 10, 5:00–8:00 pm\n    Enroll by Thursday, December 3, noon →\n  \n  Butte, Montana · James St. John, CC BY 2.0\nA short, hands-on introduction to machine learning before commencement. You do about four hours of self-study from December 4, then spend one evening in teams of three, building and reading two models on engineering data and competing on a shared leaderboard. The emphasis is on models an engineer can read and explain, not on black boxes.\nEverything runs in Google Colab from a link, so there is nothing to install. Bring a laptop. Pizza is provided.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#at-a-glance",
+    "href": "index.html#at-a-glance",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\nWho\nGraduating seniors of the LCME departments, up to 30 places\n\n\nSelf-study\nDecember 4–9, about 4 hours, four short modules (below)\n\n\nCheck-in\nMonday, December 7, 9 am: check-in form (Modules 1 and 2)\n\n\nWorkshop\nThursday, December 10, 5:00–8:00 pm, TBA (sent on December 9)\n\n\nBring\nA charged laptop (not a tablet or phone) and a Google account\n\n\nQuestions\nAtish Mitra, amitra@mtech.edu",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#before-december-4-check-colab",
+    "href": "index.html#before-december-4-check-colab",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "Before December 4: check Colab",
+    "text": "Before December 4: check Colab\nRead Getting started with Colab and run the two-minute check notebook. If it does not work for you, tell us now, while there is time to fix it.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#self-study-december-49",
+    "href": "index.html#self-study-december-49",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "Self-study, December 4–9",
+    "text": "Self-study, December 4–9\n\n\n\n\nModule\nWhen\nTime\nSelf-check\n\n\n\n\n1\nPython and NumPy, just enough\nDec 4\n1.5 h\nSix checks in the notebook; all must pass\n\n\n2\nPandas and a first look at data\nDec 5–6\n1 h\nThree numbers on the check-in form\n\n\n3\nWhat learning means\nDec 7–8\n0.5 h\nFive-question quiz\n\n\n4\nThe two models you will meet\nDec 9\n1 h\nNone\n\n\n\nModules 1 and 2 are required; 3 and 4 are recommended. The workshop starts from the Module 2 dataset, so its 25 minutes of review go much faster if you have seen it. Each module is a short reading followed by a Colab notebook.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#workshop-thursday-december-10",
+    "href": "index.html#workshop-thursday-december-10",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "Workshop, Thursday, December 10",
+    "text": "Workshop, Thursday, December 10\n\n\n\n\n\n\n\n\nTime\n\n\n\n\n\n\n5:00–5:10\nFraming\nWhy an engineer needs to understand what a model has learned. Everyone opens Colab.\n\n\n5:10–5:35\nData, fast\nThe Module 2 dataset: load, inspect, and two plots that answer a question.\n\n\n5:35–6:25\nTwo readable models\nTrain/test split. Logistic regression and its coefficients. A decision tree, drawn and read. The confusion matrix.\n\n\n6:25–6:40\nDinner\nPizza in the room.\n\n\n6:40–7:30\nTeam lab\nA second dataset, a starter model and a scoring cell. Teams improve the model; AI assistants are allowed. Scores go on the whiteboard.\n\n\n7:30–8:00\nDebrief\nScores on the hidden data revealed: who overfit, and why the top team won. What to learn next.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#instructors",
+    "href": "index.html#instructors",
+    "title": "AI/ML Intro Course for Graduating LCME Seniors",
+    "section": "Instructors",
+    "text": "Instructors\nAtish Mitra, Professor, Montana Technological University · Sushovan Majhi, George Washington University",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data and credits",
+    "section": "",
+    "text": "Machines (machines.csv), used in Modules 2–4 and Part 1 of the workshop. S. Matzka (2020), AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, doi:10.24432/C5HS5C. Licensed CC BY 4.0. Changes: columns renamed, the row index dropped, and 149 readings (37 air temperatures, 112 tool-wear values) blanked at random for the missing-value exercise.\nSeismic bumps, used in the team lab. M. Sikora and Ł. Wróbel (2010), seismic-bumps, UCI Machine Learning Repository, doi:10.24432/C5W902. Licensed CC BY 4.0. Changes: columns renamed, three constant columns dropped, and the rows split 75/25 into a labeled set and a hidden set for scoring.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#datasets",
+    "href": "data.html#datasets",
+    "title": "Data and credits",
+    "section": "",
+    "text": "Machines (machines.csv), used in Modules 2–4 and Part 1 of the workshop. S. Matzka (2020), AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, doi:10.24432/C5HS5C. Licensed CC BY 4.0. Changes: columns renamed, the row index dropped, and 149 readings (37 air temperatures, 112 tool-wear values) blanked at random for the missing-value exercise.\nSeismic bumps, used in the team lab. M. Sikora and Ł. Wróbel (2010), seismic-bumps, UCI Machine Learning Repository, doi:10.24432/C5W902. Licensed CC BY 4.0. Changes: columns renamed, three constant columns dropped, and the rows split 75/25 into a labeled set and a hidden set for scoring.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#images",
+    "href": "data.html#images",
+    "title": "Data and credits",
+    "section": "Images",
+    "text": "Images\nLanding-page photograph: Butte, Montana, USA, by James St. John, Wikimedia Commons, licensed CC BY 2.0; resized and darkened.\nThe Montana Technological University wordmark is the university’s own and is used here for a university event.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#reading",
+    "href": "data.html#reading",
+    "title": "Data and credits",
+    "section": "Reading",
+    "text": "Reading\nParts of the reading are adapted from the author’s lecture notes for DATS 6103, Introduction to Data Mining, at George Washington University. The recommended next book is James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning, with Applications in Python (Springer, 2023), free at statlearning.com.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "colab.html",
+    "href": "colab.html",
+    "title": "Getting started with Colab",
+    "section": "",
+    "text": "Every notebook in this course runs in Google Colab: Python in your browser, on Google’s computers, with every library we need already installed. There is nothing to download.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#what-you-need",
+    "href": "colab.html#what-you-need",
+    "title": "Getting started with Colab",
+    "section": "What you need",
+    "text": "What you need\n\nA laptop with Chrome, Firefox, Edge or Safari. A Chromebook is fine. Phones and tablets are not: you will be typing code.\nA Google account. Any free Gmail account works. If you do not have one, create one at accounts.google.com; it takes two minutes.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#run-the-check-notebook-now",
+    "href": "colab.html#run-the-check-notebook-now",
+    "title": "Getting started with Colab",
+    "section": "Run the check notebook now",
+    "text": "Run the check notebook now\n 00-colab-check.ipynb\n\nClick the button above. The notebook opens in Colab. Sign in to your Google account if asked.\nClick the code cell and press Shift + Enter.\nColab may warn that this notebook was not authored by Google. Click Run anyway. (It was authored by us.)\nAfter a few seconds you should see a line ending in “you are ready for Module 1.”\n\nIf you see something else, reply to the reading-pack email with a screenshot. We would much rather fix it on December 4 than at 5:05 pm on December 10.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#five-things-worth-knowing",
+    "href": "colab.html#five-things-worth-knowing",
+    "title": "Getting started with Colab",
+    "section": "Five things worth knowing",
+    "text": "Five things worth knowing\n1 · Save your own copy. A notebook opened from a link is a scratch copy: Colab lets you run and edit it, but does not keep your changes. Before you start typing, choose File → Save a copy in Drive. Your copy opens in a new tab; work there.\n2 · Run cells top to bottom. Shift + Enter runs a cell and moves to the next one. Runtime → Run all runs everything. A cell can only use what earlier cells have created, so a NameError: name 'np' is not defined almost always means you skipped a cell above. Scroll up and run it.\n3 · Replace every .... Exercise cells contain ... where your code goes. The check cell right after it prints a ✓ when you have it right, or stops with a hint. Read the hint, fix, and run both cells again.\n4 · Colab forgets when idle. After a while without activity, Colab disconnects and forgets every variable (your saved code is fine). When you come back, use Runtime → Run before on the cell you are working on, or simply run all.\n5 · The AI assistant. Colab has a built-in assistant (Gemini). During self-study, try each exercise yourself first: the point is for you to be able to read the code on December 10. In the team lab, assistants are allowed and encouraged, with one condition that you will hear about on the night.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#if-colab-will-not-work-for-you",
+    "href": "colab.html#if-colab-will-not-work-for-you",
+    "title": "Getting started with Colab",
+    "section": "If Colab will not work for you",
+    "text": "If Colab will not work for you\nTell us by Monday, December 7, and say what went wrong (no Google account, a school-managed laptop that blocks Colab, no laptop at all). There are workarounds for each of these, but they take a little time to arrange.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "enroll.html",
+    "href": "enroll.html",
+    "title": "Enroll",
+    "section": "",
+    "text": "About two minutes. You are committing to about four hours of self-study (December 4–9, during exam week) and to the workshop on Thursday, December 10, 5:00–8:00 pm. The reading pack and your team arrive by email on December 4.\nThe course runs if 15 or more graduating seniors enroll. The form closes at 30 enrollments or at noon on December 3, whichever comes first.\nOpen the form in a new tabLoading…",
+    "crumbs": [
+      "Enroll (by Dec 3, noon)"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html",
+    "href": "modules/01-python-numpy.html",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "",
+    "text": "You will not become a programmer this week. You only need to read a few lines of Python on December 10 and change them with confidence. This module covers the six ideas that make that possible. Each idea has one exercise in the notebook.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#values-variables-and-arithmetic",
+    "href": "modules/01-python-numpy.html#values-variables-and-arithmetic",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "1 · Values, variables and arithmetic",
+    "text": "1 · Values, variables and arithmetic\nA variable is a name for a value. = gives the name to the value; it is not an equation.\ntorque_Nm = 42.8\nspeed_rpm = 1551\nomega = speed_rpm * 2 * 3.14159 / 60     # rad/s\npower_W = torque_Nm * omega\n* multiplies, / divides, and ** is a power (2 ** 10 is 1024). Everything after a # is a comment, meaning a note for humans that Python ignores. Long, descriptive names (torque_Nm, not t) cost nothing and make code readable a week later.\n\nAfter these two lines, what is x?\nx = 7\nx = x + 3\n\n\n7\n\n\n10\n\n\nAn error, because x cannot equal x + 3\n\n\n\n= is assignment, not an equation: Python computes the right side (7 + 3) and then gives that value the name x.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#functions",
+    "href": "modules/01-python-numpy.html#functions",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "2 · Functions",
+    "text": "2 · Functions\nWhen you compute the same thing more than once, give the computation a name:\ndef power(torque_Nm, speed_rpm):\n    omega = speed_rpm * 2 * 3.14159 / 60\n    return torque_Nm * omega\n\npower(42.8, 1551)     # 6951.6...\npower(60, 1300)       # 8168.1...\nThe indented lines are the body. return hands the result back to whoever called the function. A function that only prints its answer gives nothing back that the next line can use; this is the most common slip in Exercise 2.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#lists-and-loops",
+    "href": "modules/01-python-numpy.html#lists-and-loops",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "3 · Lists and loops",
+    "text": "3 · Lists and loops\nA list holds values in order. A for loop runs its indented body once per item.\ntemps_C = [24.9, 25.0, 25.1]\ntemps_K = []                    # an empty list\nfor t in temps_C:\n    temps_K.append(t + 273.15)  # add one item to the end\nAfter the loop, temps_K is [298.05, 298.15, 298.25]. Loops are how you would do this in most languages. In data work you will rarely write one, because of the next idea.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#numpy-arrays-arithmetic-on-everything-at-once",
+    "href": "modules/01-python-numpy.html#numpy-arrays-arithmetic-on-everything-at-once",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "4 · NumPy arrays: arithmetic on everything at once",
+    "text": "4 · NumPy arrays: arithmetic on everything at once\nNumPy is Python’s library for arrays of numbers. An array does arithmetic on every element at once, with no loop:\nimport numpy as np\n\nt_C = np.array([24.9, 25.0, 25.1])\nt_K = t_C + 273.15             # array([298.05, 298.15, 298.25])\nimport numpy as np loads the library under the short name np; it is the first line of almost every data notebook. Besides being shorter than the loop, array arithmetic is also much faster: tens of times faster on a million readings.\n\nWhat does np.array([1, 2, 3]) * 2 give?\n\n\n[1, 2, 3, 1, 2, 3]\n\n\narray([2, 4, 6])\n\n\nAn error\n\n\n\nArithmetic on an array acts on every element. (A plain list times 2, [1, 2, 3] * 2, repeats the list, which is the first option. That difference is one reason to use NumPy.)",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#a-dataset-is-a-matrix",
+    "href": "modules/01-python-numpy.html#a-dataset-is-a-matrix",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "5 · A dataset is a matrix",
+    "text": "5 · A dataset is a matrix\nMost data you will meet is a table: one row per observation (a machine run, a shift, a sample) and one column per measurement. In NumPy that is a 2-D array:\nX = np.array([\n    [42.8, 1551, 0],     # torque, speed, tool wear: run 1\n    [46.3, 1408, 3],     # run 2\n    [49.4, 1498, 5],     # run 3\n])\nX.shape          # (3, 3): 3 rows, 3 columns\nX[0, :]          # row 0, all columns:     array([42.8, 1551., 0.])\nX[:, 0]          # all rows, column 0:     array([42.8, 46.3, 49.4])\nX.mean(axis=0)   # mean down the rows, one number per column\nPositions count from 0. Inside the square brackets, the part before the comma picks rows and the part after picks columns, and : means “all of them”. axis=0 means “collapse the rows”, which leaves one number per column. The data on December 10 are exactly this, with column names attached (Module 2).\n\nA dataset X has shape (5, 3). How many numbers are in X[:, 1]?\n\n\n3\n\n\n5\n\n\n1\n\n\n\nX[:, 1] is all rows of column 1: one number per row, so 5.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#masks-asking-questions-of-data",
+    "href": "modules/01-python-numpy.html#masks-asking-questions-of-data",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "6 · Masks: asking questions of data",
+    "text": "6 · Masks: asking questions of data\nA comparison on an array gives an array of True/False:\nhigh = X[:, 0] &gt; 45        # array([False,  True,  True])\nhigh.sum()                 # 2: True counts as 1\nX[high, 2]                 # tool wear of the high-torque runs: array([3., 5.])\nX[high, 2].mean()          # 4.0\nAn array like high is called a mask. Indexing with a mask keeps the rows where it is True. Masks are how you ask a dataset questions like “how many machines ran above 45 N·m, and how worn were their tools?” Most of Module 2 is this idea, with nicer syntax.\n\nWhat is (np.array([3, 8, 1, 9]) &gt; 2).sum()?\n\n\n21\n\n\n2\n\n\n3\n\n\n\nThe comparison gives [True, True, False, True], and summing counts the Trues: 3. (21 would be the sum of the values above 2, X[X &gt; 2].sum().)",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#your-notebook",
+    "href": "modules/01-python-numpy.html#your-notebook",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "Your notebook",
+    "text": "Your notebook\nSix exercises, one per section above. All six checks must pass; the last cell then prints a completion code for the check-in form, due Monday, December 7, 9 am.\n 01-python-numpy.ipynb\nNew to Colab? Read Getting started with Colab first.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#questions",
+    "href": "modules/01-python-numpy.html#questions",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "Questions?",
+    "text": "Questions?\nAsk below. Your question and the answers stay with this page for everyone in the course. You need a free GitHub account to post. If you would rather not make one, email Atish Mitra, amitra@mtech.edu.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html",
+    "href": "modules/03-learning.html",
+    "title": "3 · What learning means",
+    "section": "",
+    "text": "A model is a formula with adjustable knobs. Training turns the knobs until the formula’s outputs match the answers in the data you give it. That is all “learning” means here, and it has an uncomfortable consequence: a flexible enough model can match any training data perfectly, noise included. So a model’s score on its own training data tells you how hard it tried, not how good it is.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#learning-is-fitting-and-fitting-is-easy",
+    "href": "modules/03-learning.html#learning-is-fitting-and-fitting-is-easy",
+    "title": "3 · What learning means",
+    "section": "",
+    "text": "A model is a formula with adjustable knobs. Training turns the knobs until the formula’s outputs match the answers in the data you give it. That is all “learning” means here, and it has an uncomfortable consequence: a flexible enough model can match any training data perfectly, noise included. So a model’s score on its own training data tells you how hard it tried, not how good it is.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#training-data-and-test-data",
+    "href": "modules/03-learning.html#training-data-and-test-data",
+    "title": "3 · What learning means",
+    "section": "Training data and test data",
+    "text": "Training data and test data\nThe only honest measure of a model is how it does on data it has not seen. So the first thing to do with a dataset is to set part of it aside:\n\nthe training set, on which the model is fitted;\nthe test set, locked away and used once, at the end, to score the model.\n\nA typical split is 75/25. The test set stands in for the future, meaning the machines that have not run yet and the shifts that have not happened yet, which is the only data anyone actually cares about.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#overfitting-in-one-picture",
+    "href": "modules/03-learning.html#overfitting-in-one-picture",
+    "title": "3 · What learning means",
+    "section": "Overfitting in one picture",
+    "text": "Overfitting in one picture\nFit polynomials of increasing degree to twenty noisy points. As the degree rises, training error only falls, because every extra knob can only help match those points. Test error falls, then rises. In that rising region the model has started fitting the noise of these particular twenty points, which will not repeat. That rise is overfitting, and the notebook draws it.\nThe same picture appears with trees: a tree allowed to ask enough questions can give every training row its own leaf. On December 10 you will draw it yourself.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#why-accuracy-misleads",
+    "href": "modules/03-learning.html#why-accuracy-misleads",
+    "title": "3 · What learning means",
+    "section": "Why accuracy misleads",
+    "text": "Why accuracy misleads\nAccuracy is the fraction of predictions that are right. On the machine data from Module 2, the model “predict no failure, always” is 97% accurate. It has never caught a failure, and it never will.\nWhen one class is rare, ask about each class separately:\n\nRecall (hit rate): of the cases that really were failures, what fraction did the model flag?\nSpecificity: of the cases that really were fine, what fraction did the model clear?\nBalanced accuracy is their average. The always-“no” model scores exactly 0.5, a coin toss, which is the right verdict.\n\nThe December 10 team lab is scored by balanced accuracy.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#optional-the-textbook-version",
+    "href": "modules/03-learning.html#optional-the-textbook-version",
+    "title": "3 · What learning means",
+    "section": "Optional: the textbook version",
+    "text": "Optional: the textbook version\nAn Introduction to Statistical Learning, with Applications in Python (James, Witten, Hastie, Tibshirani and Taylor) is free at statlearning.com. Section 2.2 (“Assessing Model Accuracy”) covers this module in more depth. It is the best next book if you enjoy this course.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#your-notebook",
+    "href": "modules/03-learning.html#your-notebook",
+    "title": "3 · What learning means",
+    "section": "Your notebook",
+    "text": "Your notebook\nTwo short exercises: find the best polynomial degree, and score the lazy model.\n 03-learning.ipynb",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#practice-questions",
+    "href": "modules/03-learning.html#practice-questions",
+    "title": "3 · What learning means",
+    "section": "Practice questions",
+    "text": "Practice questions\nThese are practice: click an answer to check it. The scored Module 3 quiz (five new questions, 10 team points) is the last section of the check-in form, open until Wednesday, December 9, noon.\n\nA model scores 99% on its training data and 71% on its test data. What is the most likely explanation?\n\n\nThe test set is too small to trust\n\n\nOverfitting: it fitted details of the training data that do not carry over\n\n\nThe model is too simple\n\n\n\nA big gap between training and test performance is the signature of overfitting. The 71% is the number to report.\n\n\n\nYou try ten models and keep the one with the best test score. Is that score still an honest estimate for new data?\n\n\nYes, the test set was never used for fitting\n\n\nNo, it is optimistic: choosing on the test set made it part of the fitting\n\n\nOnly if all ten models are of the same kind\n\n\n\nComparisons belong on a separate validation set carved out of the training data; the test set is opened once, at the end. The team lab on December 10 is set up exactly this way.\n\n\n\n2% of welds are defective. A model labels every weld “good”. Its accuracy and its recall for defects?\n\n\n2% and 100%\n\n\n98% and 0%\n\n\n98% and 98%\n\n\n\nIt is right on every good weld (98% accuracy) and catches no defect (0% recall). Balanced accuracy: (0 + 1)/2 = 0.5.\n\n\n\nAs a model is made more flexible, training error ___ and test error ___.\n\n\nboth fall\n\n\nboth rise\n\n\nkeeps falling; falls, then rises\n\n\n\nThat is the overfitting picture from the notebook. The best model sits near the bottom of the test-error curve.\n\n\n\nA model flags 9 of 10 hazardous shifts and clears 70 of 100 safe ones. Its balanced accuracy?\n\n\n0.72\n\n\n0.80\n\n\n0.90\n\n\n\nRecall 0.9, specificity 0.7, average 0.8. (0.72 is its plain accuracy, (9 + 70)/110, pulled down by 30 false alarms.)",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#questions",
+    "href": "modules/03-learning.html#questions",
+    "title": "3 · What learning means",
+    "section": "Questions?",
+    "text": "Questions?\nAsk below. Your question and the answers stay with this page for everyone in the course. You need a free GitHub account to post. If you would rather not make one, email Atish Mitra, amitra@mtech.edu.",
+    "crumbs": [
+      "Self-study, Dec 4–9",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "points.html",
+    "href": "points.html",
+    "title": "Team points",
+    "section": "",
+    "text": "Every team starts at zero on December 4. Points come from the self-study and from the evening, and the team on top at 8 pm is announced at the debrief.\nTeams are announced with the reading pack on December 4. The board first updates on the evening of December 5.\nUpdated Tuesday, December 1, 2:00 pm.",
+    "crumbs": [
+      "Team points"
+    ]
+  },
+  {
+    "objectID": "points.html#how-points-are-earned-100-in-all",
+    "href": "points.html#how-points-are-earned-100-in-all",
+    "title": "Team points",
+    "section": "How points are earned (100 in all)",
+    "text": "How points are earned (100 in all)\nSelf-study, up to 40. Each member’s points come from the check-in form:\n\n\n\n\nPoints per member\n\n\n\n\nModule 1 completion code\n15\n\n\nModule 2, three ★ answers\n5 each\n\n\nModule 3 scored quiz, five questions\n2 each\n\n\n\nYour team’s self-study score is the average over all its members. A teammate who has not checked in counts as zero, so check on each other. You can resubmit the form; your last submission counts. Modules 1 and 2 by Monday, December 7, 9 am; the Module 3 quiz by Wednesday, December 9, noon.\nTeam lab, up to 40. Ranked by balanced accuracy on the hidden shifts: 40, 32, 26 and 20 points for the top four, and 15 for every other team that submits.\nBonus, up to 20. 10 for the best “thing the AI assistant got wrong”, chosen by the instructors, and up to 10 for reading the models aloud correctly in Part 1.\nThe board updates on the evenings of December 5, 7 and 9, and live on the night. It shows team names only.",
+    "crumbs": [
+      "Team points"
+    ]
+  }
+]
