@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.29">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5 · The Euler characteristic, from counting to surfaces – AI/ML Workshop · Montana Tech</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../workshop/index.html" rel="next">
+<link href="../modules/04-two-models.html" rel="prev">
+<link href="../images/mtech-logo-white.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6528b1746f719ba26b0cb3ff7c56e965.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-00e844c51c7cbd7b519148cb5415061f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6528b1746f719ba26b0cb3ff7c56e965.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2dd9469ceb2cba6053cb167eb74009a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-049e4258a4e1221d387256743c869e76.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2dd9469ceb2cba6053cb167eb74009a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
+
+  <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/01-python-numpy.html">Optional reading</a></li><li class="breadcrumb-item"><a href="../modules/05-euler-characteristic.html">5 · The Euler characteristic, from counting to surfaces</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">AI/ML Workshop · Montana Tech</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../enroll.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Enrollment closed · walk-ins welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../colab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting started with Colab</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Optional reading</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/01-python-numpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Python and NumPy, just enough</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/02-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Pandas and a first look at data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/03-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · What learning means</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/04-two-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · The two models you will meet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/05-euler-characteristic.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5 · The Euler characteristic, from counting to surfaces</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../workshop/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop, Thu Dec 10</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshop/spectral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Spectral signatures: mapping mine tailings from a drone</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshop/flow-regimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Learning without labels: flow regimes from video</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshop/heartbeats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Many small trees: boosting on heartbeat shapes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshop/slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading what a model learned</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workshop/extra-mine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extra: the next shift in a coal mine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and credits</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#part-i-the-euler-characteristic" id="toc-part-i-the-euler-characteristic" class="nav-link active" data-scroll-target="#part-i-the-euler-characteristic">Part I · The Euler characteristic</a>
+  <ul class="collapse">
+  <li><a href="#counting-with-signs" id="toc-counting-with-signs" class="nav-link" data-scroll-target="#counting-with-signs">1 · Counting, with signs</a></li>
+  <li><a href="#a-number-that-ignores-bending" id="toc-a-number-that-ignores-bending" class="nav-link" data-scroll-target="#a-number-that-ignores-bending">2 · A number that ignores bending</a></li>
+  <li><a href="#why-such-a-simple-number-matters" id="toc-why-such-a-simple-number-matters" class="nav-link" data-scroll-target="#why-such-a-simple-number-matters">3 · Why such a simple number matters</a></li>
+  </ul></li>
+  <li><a href="#part-ii-curves-and-surfaces-for-data" id="toc-part-ii-curves-and-surfaces-for-data" class="nav-link" data-scroll-target="#part-ii-curves-and-surfaces-for-data">Part II · Curves and surfaces for data</a>
+  <ul class="collapse">
+  <li><a href="#the-euler-characteristic-of-a-picture" id="toc-the-euler-characteristic-of-a-picture" class="nav-link" data-scroll-target="#the-euler-characteristic-of-a-picture">4 · The Euler characteristic of a picture</a></li>
+  <li><a href="#why-not-just-count-dark-pixels" id="toc-why-not-just-count-dark-pixels" class="nav-link" data-scroll-target="#why-not-just-count-dark-pixels">5 · Why not just count dark pixels?</a></li>
+  <li><a href="#several-scales-the-euler-characteristic-curve" id="toc-several-scales-the-euler-characteristic-curve" class="nav-link" data-scroll-target="#several-scales-the-euler-characteristic-curve">6 · Several scales: the Euler characteristic curve</a></li>
+  <li><a href="#adding-time-the-euler-characteristic-surface" id="toc-adding-time-the-euler-characteristic-surface" class="nav-link" data-scroll-target="#adding-time-the-euler-characteristic-surface">7 · Adding time: the Euler characteristic surface</a></li>
+  <li><a href="#comparing-two-systems" id="toc-comparing-two-systems" class="nav-link" data-scroll-target="#comparing-two-systems">8 · Comparing two systems</a></li>
+  <li><a href="#where-we-have-used-it" id="toc-where-we-have-used-it" class="nav-link" data-scroll-target="#where-we-have-used-it">9 · Where we have used it</a></li>
+  <li><a href="#a-caution-from-our-own-work" id="toc-a-caution-from-our-own-work" class="nav-link" data-scroll-target="#a-caution-from-our-own-work">10 · A caution from our own work</a></li>
+  <li><a href="#try-it-optional-colab" id="toc-try-it-optional-colab" class="nav-link" data-scroll-target="#try-it-optional-colab">11 · Try it (optional, Colab)</a></li>
+  <li><a href="#questions-to-think-about" id="toc-questions-to-think-about" class="nav-link" data-scroll-target="#questions-to-think-about">12 · Questions to think about</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/01-python-numpy.html">Optional reading</a></li><li class="breadcrumb-item"><a href="../modules/05-euler-characteristic.html">5 · The Euler characteristic, from counting to surfaces</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5 · The Euler characteristic, from counting to surfaces</h1>
+<p class="subtitle lead">Optional reading · about 25 minutes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Session 5 turns flow videos into numbers without being told what they show, and Session 6 turns heartbeats into numbers that a classifier can learn from. Both use one tool: the <strong>Euler characteristic surface</strong>. This reading builds it from the ground up. Part I is about the Euler characteristic itself, one of the oldest and simplest ideas in topology. Part II shows how our group turns it into curves and surfaces for data. No programming is needed; an optional exercise at the end lets you try it in Colab.</p>
+<section id="part-i-the-euler-characteristic" class="level1">
+<h1>Part I · The Euler characteristic</h1>
+<p>Part I follows Chapter 3 of Robert Ghrist’s <em>Elementary Applied Topology</em> (2014), which is a good place to read further.</p>
+<section id="counting-with-signs" class="level2">
+<h2 class="anchored" data-anchor-id="counting-with-signs">1 · Counting, with signs</h2>
+<p>The Euler characteristic starts as counting. A set of three separate points has χ = 3: one for each piece.</p>
+<p>Now join two of the points with an edge. There is one fewer piece, so an edge should count <strong>−1</strong>. Keep going: a network without loops (a <em>tree</em>) always has one fewer edge than vertices, so χ = 1, one piece.</p>
+<p>The rule fails when an edge closes a <strong>loop</strong>: the number of pieces does not change, but χ still drops. Filling the loop with a face restores the count, so a face should count <strong>+1</strong>. This gives the definition: build a shape from vertices, edges, faces (and solid cells in higher dimensions), and</p>
+<p><span class="math display">\chi = \text{vertices} - \text{edges} + \text{faces} - \cdots</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/counting_cells.png" class="img-fluid figure-img"></p>
+<figcaption>Counting with signs.</figcaption>
+</figure>
+</div>
+<p>The surface of any convex solid gives χ = 2: a cube has 8 vertices, 12 edges and 6 faces, and 8 − 12 + 6 = 2. This is Euler’s polyhedron formula.</p>
+</section>
+<section id="a-number-that-ignores-bending" class="level2">
+<h2 class="anchored" data-anchor-id="a-number-that-ignores-bending">2 · A number that ignores bending</h2>
+<p>The value of χ does not depend on how a shape is cut into cells, and it does not change when the shape is stretched or bent without tearing. A square, a disc and a triangle all have χ = 1. A disc with k holes punched in it has χ = 1 − k. For closed surfaces, χ counts handles: a sphere has χ = 2, a doughnut 0, and a surface with g handles 2 − 2g.</p>
+<p>So χ ignores size, position and exact shape, and records only <strong>how things are connected</strong>. That is why it is called a <em>topological</em> quantity, and why it is robust: small distortions of a picture or measurement leave it unchanged.</p>
+</section>
+<section id="why-such-a-simple-number-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-such-a-simple-number-matters">3 · Why such a simple number matters</h2>
+<p>Ghrist’s chapter shows how far this one integer reaches. Four examples:</p>
+<ul>
+<li><strong>Geometry.</strong> Bend a closed surface however you like: its total curvature stays fixed at 2π times χ (the Gauss–Bonnet theorem).</li>
+<li><strong>Physics.</strong> A sphere has χ = 2, which is not zero, so there is no way to comb hair on a ball flat everywhere. On the Earth, at any moment, the horizontal wind is calm somewhere.</li>
+<li><strong>Sensing.</strong> Scatter sensors over a region; each counts how many targets it can see, but cannot tell them apart. Adding the counts overcounts badly. If each target is seen by a disc-shaped patch of sensors, the exact number of targets is recovered by integrating the counts <strong>with respect to the Euler characteristic</strong>: weighting each region by its χ cancels the overlaps.</li>
+<li><strong>Images.</strong> Threshold a random image (a brain scan, a map of the sky) at some brightness and look at the regions above it. Their detailed shape is unpredictable, but the <strong>expected Euler characteristic</strong> of those regions can be computed from a formula, and this is used in medical imaging and astronomy to decide which bright spots are real.</li>
+</ul>
+<p>The last example is the bridge to Part II: thresholding an image and counting its topology is exactly what we do.</p>
+</section>
+</section>
+<section id="part-ii-curves-and-surfaces-for-data" class="level1">
+<h1>Part II · Curves and surfaces for data</h1>
+<section id="the-euler-characteristic-of-a-picture" class="level2">
+<h2 class="anchored" data-anchor-id="the-euler-characteristic-of-a-picture">4 · The Euler characteristic of a picture</h2>
+<p>For a black-and-white picture, think of the dark pixels as the shape. Then the rule of Section 2 becomes</p>
+<p><span class="math display">\chi = \text{dark pieces} - \text{holes},</span></p>
+<p>where a hole is a bright region completely surrounded by dark.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/toy_examples.png" class="img-fluid figure-img"></p>
+<figcaption>Five small pictures and their Euler characteristic.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>χ large and positive:</strong> many separate dark pieces, like scattered bubbles or particles.</li>
+<li><strong>χ near zero:</strong> a few solid pieces, or pieces with as many holes.</li>
+<li><strong>χ negative:</strong> a connected dark network full of bright holes.</li>
+</ul>
+<p>(In our papers the count is written as dark pieces minus <em>all</em> bright regions, including the bright background around the edge, which typically lowers every value by one. Comparisons between pictures are unaffected.)</p>
+</section>
+<section id="why-not-just-count-dark-pixels" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-just-count-dark-pixels">5 · Why not just count dark pixels?</h2>
+<p>How much dark there is says nothing about how it is arranged. The two snapshots below come from a simulated flock (the Vicsek model), where each dot is one moving particle (think of a bird) and both pictures contain <strong>the same number of particles</strong>. With little noise the particles gather into a few tight groups; with a lot of noise they scatter. Counted in the pictures as printed, the first has about 57 separate pieces and the second about 395. The count of pieces sees the difference immediately; the number of particles cannot.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/vicsek_pair.png" class="img-fluid figure-img"></p>
+<figcaption>The same flock at the same time step, at two noise levels (Roy, Mitra and Dutta 2025, Table 1, t = 351).</figcaption>
+</figure>
+</div>
+</section>
+<section id="several-scales-the-euler-characteristic-curve" class="level2">
+<h2 class="anchored" data-anchor-id="several-scales-the-euler-characteristic-curve">6 · Several scales: the Euler characteristic curve</h2>
+<p>One count depends on how closely you look. Two particles a pixel apart are “two pieces”, but they behave almost like one. So we <strong>coarsen</strong> the picture step by step: grow every dark piece by one pixel, recount, and repeat. For data that are points rather than pixels, the same idea works by drawing a disc of radius r around each point and letting r grow.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/rmd_fig1_coarse_graining.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Coarse-graining on a grid: (a) the original pixels; (b) the neighbors that will be added; (c) the picture one scale coarser. Pieces merge and small gaps close (Roy, Mitra and Dutta 2025, Fig. 1).</figcaption>
+</figure>
+</div>
+<p>In the last two pictures of Section 4, two pieces close together merge after one step, and χ drops from 2 to 1. Pieces far apart merge later. The list of χ values across scales, the <strong>Euler characteristic curve</strong>, therefore records not only how many pieces there are but how far apart they are and how big the holes are.</p>
+<p>Here are real curves, from the scattered flock of Section 5. Each line is one snapshot. At scale 0 every particle is its own piece, so χ = 500, the number of particles. That is more than the 395 pieces counted in Section 5’s picture, because there the dots are drawn at a fixed size and dots that nearly touch already overlap; the curves count the particle positions themselves. As the discs around the particles grow, pieces merge and χ falls to about zero by scale 0.03. The curves for different times are not the same: how fast χ falls depends on how the particles are spread at that moment.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/rmd_fig11_ecc_vicsek.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Euler characteristic curves of the flock at high noise (η = 0.9), at eight time steps (Roy, Mitra and Dutta 2025, Fig. 11).</figcaption>
+</figure>
+</div>
+</section>
+<section id="adding-time-the-euler-characteristic-surface" class="level2">
+<h2 class="anchored" data-anchor-id="adding-time-the-euler-characteristic-surface">7 · Adding time: the Euler characteristic surface</h2>
+<p>Data from a moving system come as a sequence of snapshots: frames of a video, positions of particles, windows of a signal. Compute the Euler characteristic curve of each snapshot and stack them side by side:</p>
+<ul>
+<li>each <strong>column</strong> is one moment in time,</li>
+<li>each <strong>row</strong> is one scale,</li>
+<li>each <strong>cell</strong> is a count χ(scale, time).</li>
+</ul>
+<p>This grid is the <strong>Euler characteristic surface (ECS)</strong>. It turns a whole movie into one table of integers, and every cell can be checked by hand on one snapshot.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/ecs_schematic.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>From snapshots, to scales, to the surface (schematic).</figcaption>
+</figure>
+</div>
+<p>And a real one. In a simulated mixing flow, points are stirred and spread over time. Their surface rises steeply at small scales as the points separate into more and more pieces, and stays near zero at large scales, where everything has merged.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/rmd_fig7a_ecs_surface.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Euler characteristic surface of a simulated mixing flow (a modified egg-beater flow): χ against scale r and time step t (Roy, Mitra and Dutta 2025, Fig. 7a).</figcaption>
+</figure>
+</div>
+</section>
+<section id="comparing-two-systems" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-two-systems">8 · Comparing two systems</h2>
+<p>To compare two systems, subtract their surfaces cell by cell and add up the sizes of the differences. This is the <strong>Euler metric</strong>: zero when the surfaces agree, larger the more they differ. Once every system is a point at a known distance from every other, standard machine-learning tools (clustering, nearest neighbors, classifiers) can work with them.</p>
+<p>Two properties make the surface practical:</p>
+<ul>
+<li><strong>Stable.</strong> A small change in the data, such as a little noise or a slight shift of the points, changes the surface only a little. This is proved, not just observed, so the surface can be trusted on noisy experimental data.</li>
+<li><strong>Cheap.</strong> It takes about as long to compute as to read the data, far less than related tools such as persistent homology.</li>
+</ul>
+</section>
+<section id="where-we-have-used-it" class="level2">
+<h2 class="anchored" data-anchor-id="where-we-have-used-it">9 · Where we have used it</h2>
+<ul>
+<li><strong>Drying droplets.</strong> A water droplet with tiny plastic beads, filmed as it evaporates. The curves change shape as the flow inside the droplet carries the beads.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/rmd_fig13_ecc_droplet.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Euler characteristic curves of an evaporating droplet at four times, with the frames they came from (Roy, Mitra and Dutta 2025, Fig. 13).</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Flocks.</strong> As noise increases, the flock goes from ordered to disordered (left). The Euler metric between the noisy flock and the noise-free one changes its behavior near the same noise level (right): the topology registers the transition.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ecs-reading/rmd_fig14_order_disorder.png" class="img-fluid figure-img"></p>
+<figcaption>(a) The usual measure of order in the flock against noise; (b) the Euler metric against the noise-free flock (Roy, Mitra and Dutta 2025, Fig. 14).</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Heartbeats</strong> (Session 6). Each heartbeat becomes a surface, and a boosted classifier sorts normal beats from abnormal ones.</li>
+<li><strong>Gas–liquid flow in pipes</strong> (Session 5). Each flow video becomes a surface, and the trials are grouped without labels.</li>
+</ul>
+</section>
+<section id="a-caution-from-our-own-work" class="level2">
+<h2 class="anchored" data-anchor-id="a-caution-from-our-own-work">10 · A caution from our own work</h2>
+<p>The surface is only as good as the black-and-white picture it starts from. In the pipe-flow study, some videos were filmed in brighter light than others. With one fixed brightness threshold for every video, the surfaces partly recorded <strong>the lighting</strong>, and two of the divisions we first reported came from it. Setting the threshold separately for each video removed them. Session 5 tells that story; the lesson holds for any image-based method.</p>
+</section>
+<section id="try-it-optional-colab" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-optional-colab">11 · Try it (optional, Colab)</h2>
+<p>Paste this into a new Colab cell and run it. It builds a 20 × 20 picture with three dark pieces, two close together and one far off, then grows them and recounts.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> ndimage</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> euler(img):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""img: 1 = dark pixel, 0 = bright pixel. Returns pieces - holes."""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    pieces <span class="op">=</span> ndimage.label(img, structure<span class="op">=</span>np.ones((<span class="dv">3</span>, <span class="dv">3</span>)))[<span class="dv">1</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    bright, n <span class="op">=</span> ndimage.label(<span class="dv">1</span> <span class="op">-</span> img, structure<span class="op">=</span>[[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>]])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    border <span class="op">=</span> np.concatenate([bright[<span class="dv">0</span>], bright[<span class="op">-</span><span class="dv">1</span>], bright[:, <span class="dv">0</span>], bright[:, <span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    holes <span class="op">=</span> n <span class="op">-</span> <span class="bu">len</span>(<span class="bu">set</span>(border) <span class="op">-</span> {<span class="dv">0</span>})      <span class="co"># bright regions not touching the edge</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pieces <span class="op">-</span> holes</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>img <span class="op">=</span> np.zeros((<span class="dv">20</span>, <span class="dv">20</span>), <span class="bu">int</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>img[<span class="dv">8</span>:<span class="dv">12</span>, <span class="dv">4</span>:<span class="dv">7</span>] <span class="op">=</span> <span class="dv">1</span>     <span class="co"># one dark piece</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>img[<span class="dv">8</span>:<span class="dv">12</span>, <span class="dv">9</span>:<span class="dv">12</span>] <span class="op">=</span> <span class="dv">1</span>    <span class="co"># a second piece, two pixels away</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>img[<span class="dv">3</span>:<span class="dv">5</span>, <span class="dv">15</span>:<span class="dv">17</span>] <span class="op">=</span> <span class="dv">1</span>    <span class="co"># a small third piece, far off</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>grown <span class="op">=</span> img</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scale <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"scale"</span>, scale, <span class="st">" chi ="</span>, euler(grown))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    grown <span class="op">=</span> ndimage.binary_dilation(grown, np.ones((<span class="dv">3</span>, <span class="dv">3</span>))).astype(<span class="bu">int</span>)  <span class="co"># grow by one pixel</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>You should see χ = 3, 2, 1, 1. At scale 1 the close pair merges; at scale 2 the far piece joins. Now cut a hole in the first piece by adding the line <code>img[9:11, 5] = 0</code> before the loop, and predict the first number before you run it.</p>
+<p>(Dark pieces may touch at corners and bright regions may not, so that a diagonal line of dark pixels is not also counted as a gap. The research code avoids this choice by using a hexagonal grid.)</p>
+</section>
+<section id="questions-to-think-about" class="level2">
+<h2 class="anchored" data-anchor-id="questions-to-think-about">12 · Questions to think about</h2>
+<ol type="1">
+<li>What is χ of the letters A, B and C drawn as solid dark strokes?</li>
+<li>A picture shows one large dark region with forty small bright specks inside it. What is χ? What if the specks were dark on a bright background instead?</li>
+<li>Why might two videos of the same flow give different surfaces if the camera is moved?</li>
+<li>The surface ignores where in the frame each piece is. When could that be an advantage, and when a weakness?</li>
+</ol>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li>R. Ghrist, <em>Elementary Applied Topology</em>, CreateSpace (2014), Chapter 3.</li>
+<li>A. Roy, A. J. Mitra and T. Dutta, “Euler Characteristic Surfaces: A Stable Multiscale Topological Summary of Time Series Data,” <em>La Matematica</em> 4 (2025) 735–763. <a href="https://doi.org/10.1007/s44007-025-00165-x" class="uri">https://doi.org/10.1007/s44007-025-00165-x</a></li>
+<li>A. Roy, R. Haque, A. Mitra, M. D. Choudhury, S. Tarafdar and T. Dutta, “Understanding flow features in drying droplets via Euler characteristic surfaces: a topological tool,” <em>Physics of Fluids</em> 32(12) (2020).</li>
+<li>A. Roy, R. Haque, A. Mitra, S. Tarafdar and T. Dutta, “Characterizing fluid dynamical systems using Euler characteristic surface and Euler metric,” <em>Physics of Fluids</em> 35(8) (2023).</li>
+<li>B. N. Sharma, V. Mandal, S. R. Luwang, Md. Nurujjaman, A. Mitra and S. Majhi, “Interpretable Classification of Time Series Using Euler Characteristic Surfaces,” <em>Scientific Reports</em> (2026). <a href="https://doi.org/10.1038/s41598-026-64177-5" class="uri">https://doi.org/10.1038/s41598-026-64177-5</a></li>
+<li>B. Koenig, S. Majhi, A. Mitra, A. Stein and B. Todd, “Unsupervised Topological Characterization of Slug, Churn and Annular Flow in Small-Diameter Vertical Pipes Using Euler Characteristic Surfaces,” under revision, <em>International Journal of Multiphase Flow</em>. <a href="https://arxiv.org/abs/2604.06167" class="uri">https://arxiv.org/abs/2604.06167</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.smajhi\.com\/mtech-ml\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../modules/04-two-models.html" class="pagination-link" aria-label="4 · The two models you will meet">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 · The two models you will meet</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../workshop/index.html" class="pagination-link" aria-label="Workshop, Thu Dec 10">
+        <span class="nav-page-text">Workshop, Thu Dec 10</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Lance College AI/ML Workshop · Montana Technological University · December 10, 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Photo: Butte, Montana, by James St.&nbsp;John (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1290 @@
+[
+  {
+    "objectID": "workshop/spectral.html",
+    "href": "workshop/spectral.html",
+    "title": "4 · Spectral signatures: mapping mine tailings from a drone",
+    "section": "",
+    "text": "A drone camera can record light in several wavelength bands at once, not just the red, green and blue the eye sees. Different materials reflect those bands differently, so each has a recognizable pattern across them: its spectral signature. Materials that are hard to tell apart in an ordinary photo can be easier to separate by their signatures.\nIn this session, Raja Nagisetty, Professor and Department Head of Environmental Engineering at Montana Tech, shows how those signatures are used to map mine tailings from the air.\nRaja presents this session from his own material.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "4 · Spectral signatures: mapping mine tailings from a drone"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html",
+    "href": "workshop/index.html",
+    "title": "The evening",
+    "section": "",
+    "text": "Room: SE 308. Bring: a charged laptop and your Google account password.\nThe presenter runs each cell at the front; you run the same cell on your laptop, try the Your turn cells, and ask questions as we go. Open each notebook when we reach it and choose File → Save a copy in Drive before you type anything.",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#notebook-a-sessions-13",
+    "href": "workshop/index.html#notebook-a-sessions-13",
+    "title": "The evening",
+    "section": "Notebook A · Sessions 1–3",
+    "text": "Notebook A · Sessions 1–3\n 10-guided.ipynb\n\n1 · Judging a black box. Four failure predictors you cannot open, judged by what they predict: the confusion matrix, accuracy, recall, precision and balanced accuracy; scoring on data the box has not seen; and probing a box to find out what it learned. Python as we go: running a cell, a variable, a function.\n2 · A first look at engineering data. 10,000 runs of a milling machine: a first look, plots that answer a question, the column a model must never see, and features built from physics.\n3 · Two readable models. A logistic regression read through its coefficients, a decision tree drawn and read, the confusion matrix, why 97% accuracy misled us, and a one-question tree (a stump) that returns in Session 6.",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#notebook-c-session-5",
+    "href": "workshop/index.html#notebook-c-session-5",
+    "title": "The evening",
+    "section": "Notebook C · Session 5",
+    "text": "Notebook C · Session 5\n 11-flow-video.ipynb\nOne flow video, from the file to its Euler characteristic surface, step by step, then compared with the other 34 videos from the same station, with no labels, and with a plain baseline. It downloads the video (22 MB) and takes about two minutes to run.",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#notebook-b-session-6",
+    "href": "workshop/index.html#notebook-b-session-6",
+    "title": "The evening",
+    "section": "Notebook B · Session 6",
+    "text": "Notebook B · Session 6\n 12-heartbeats.ipynb",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#one-thread-through-the-evening",
+    "href": "workshop/index.html#one-thread-through-the-evening",
+    "title": "The evening",
+    "section": "One thread through the evening",
+    "text": "One thread through the evening\nWhat did the model learn, in engineering terms? Each case answers it its own way. Three of them, side by side, each compared against a plain baseline (Session 4, drone images of mine tailings, is Raja Nagisetty’s own case):\n\n\n\n\n\n\n\n\n\n\nMachines (2–3)\nFlow video (5)\nHeartbeats (6)\n\n\n\n\nLabels?\nyes\nno: used only to check\nyes\n\n\nFeatures\nfrom physics: power, temperature gap\nfrom shape: ECS of each video\nfrom shape: ECS of each beat\n\n\nWhat we read\nthresholds and coefficient signs\nwhere the groups fall along gas velocity\none stretch of the beat at one scale\n\n\nThe baseline\n“never fails”: 97% accurate\nthe dark area of the same frames\na plain model on the raw signal",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/index.html#afterward",
+    "href": "workshop/index.html#afterward",
+    "title": "The evening",
+    "section": "Afterward",
+    "text": "Afterward\nAn extra case study on seismic hazards in a coal mine, at your own pace.",
+    "crumbs": [
+      "Workshop, Thu Dec 10"
+    ]
+  },
+  {
+    "objectID": "workshop/flow-regimes.html",
+    "href": "workshop/flow-regimes.html",
+    "title": "5 · Learning without labels: flow regimes from video",
+    "section": "",
+    "text": "When gas and liquid flow up a vertical pipe together, the flow takes different forms: slug flow, with long gas bubbles; churn flow, chaotic and frothy; annular flow, with gas up the middle and a liquid film on the wall. Which one you have matters to anyone lifting oil and gas from a well, and for churn flow there is still no settled criterion for where it begins and ends.\nThis session asks how far a model can get without being told the answers. Each flow video becomes an Euler characteristic surface: in every frame, a count of the connected gas and liquid regions, repeated across scales.\n\n\n\nCounting pieces and loops as the scale grows\n\n\nFrom those surfaces, unsupervised multiple kernel learning divides the trials into groups along gas velocity, with no labels used. Only afterward are the groups compared with what an expert sees in the same videos, and with a plainer measure of the same frames, to see how much the topology alone has found.\nPaper: B. Koenig, S. Majhi, A. Mitra, A. Stein and B. Todd, Unsupervised Topological Characterization of Slug, Churn and Annular Flow in Small-Diameter Vertical Pipes Using Euler Characteristic Surfaces, arXiv:2604.06167.\nAtish presents this session from his slides in the shared deck. Notebook C follows one video through every step, from the file to its surface, and then compares it with the other videos:\n 11-flow-video.ipynb\nFor the idea behind the surface, from counting pieces to whole surfaces, see the optional reading The Euler characteristic, from counting to surfaces.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "5 · Learning without labels: flow regimes from video"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html",
+    "href": "modules/05-euler-characteristic.html",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "",
+    "text": "Session 5 turns flow videos into numbers without being told what they show, and Session 6 turns heartbeats into numbers that a classifier can learn from. Both use one tool: the Euler characteristic surface. This reading builds it from the ground up. Part I is about the Euler characteristic itself, one of the oldest and simplest ideas in topology. Part II shows how our group turns it into curves and surfaces for data. No programming is needed; an optional exercise at the end lets you try it in Colab.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#counting-with-signs",
+    "href": "modules/05-euler-characteristic.html#counting-with-signs",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "1 · Counting, with signs",
+    "text": "1 · Counting, with signs\nThe Euler characteristic starts as counting. A set of three separate points has χ = 3: one for each piece.\nNow join two of the points with an edge. There is one fewer piece, so an edge should count −1. Keep going: a network without loops (a tree) always has one fewer edge than vertices, so χ = 1, one piece.\nThe rule fails when an edge closes a loop: the number of pieces does not change, but χ still drops. Filling the loop with a face restores the count, so a face should count +1. This gives the definition: build a shape from vertices, edges, faces (and solid cells in higher dimensions), and\n\\chi = \\text{vertices} - \\text{edges} + \\text{faces} - \\cdots\n\n\n\nCounting with signs.\n\n\nThe surface of any convex solid gives χ = 2: a cube has 8 vertices, 12 edges and 6 faces, and 8 − 12 + 6 = 2. This is Euler’s polyhedron formula.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#a-number-that-ignores-bending",
+    "href": "modules/05-euler-characteristic.html#a-number-that-ignores-bending",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "2 · A number that ignores bending",
+    "text": "2 · A number that ignores bending\nThe value of χ does not depend on how a shape is cut into cells, and it does not change when the shape is stretched or bent without tearing. A square, a disc and a triangle all have χ = 1. A disc with k holes punched in it has χ = 1 − k. For closed surfaces, χ counts handles: a sphere has χ = 2, a doughnut 0, and a surface with g handles 2 − 2g.\nSo χ ignores size, position and exact shape, and records only how things are connected. That is why it is called a topological quantity, and why it is robust: small distortions of a picture or measurement leave it unchanged.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#why-such-a-simple-number-matters",
+    "href": "modules/05-euler-characteristic.html#why-such-a-simple-number-matters",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "3 · Why such a simple number matters",
+    "text": "3 · Why such a simple number matters\nGhrist’s chapter shows how far this one integer reaches. Four examples:\n\nGeometry. Bend a closed surface however you like: its total curvature stays fixed at 2π times χ (the Gauss–Bonnet theorem).\nPhysics. A sphere has χ = 2, which is not zero, so there is no way to comb hair on a ball flat everywhere. On the Earth, at any moment, the horizontal wind is calm somewhere.\nSensing. Scatter sensors over a region; each counts how many targets it can see, but cannot tell them apart. Adding the counts overcounts badly. If each target is seen by a disc-shaped patch of sensors, the exact number of targets is recovered by integrating the counts with respect to the Euler characteristic: weighting each region by its χ cancels the overlaps.\nImages. Threshold a random image (a brain scan, a map of the sky) at some brightness and look at the regions above it. Their detailed shape is unpredictable, but the expected Euler characteristic of those regions can be computed from a formula, and this is used in medical imaging and astronomy to decide which bright spots are real.\n\nThe last example is the bridge to Part II: thresholding an image and counting its topology is exactly what we do.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#the-euler-characteristic-of-a-picture",
+    "href": "modules/05-euler-characteristic.html#the-euler-characteristic-of-a-picture",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "4 · The Euler characteristic of a picture",
+    "text": "4 · The Euler characteristic of a picture\nFor a black-and-white picture, think of the dark pixels as the shape. Then the rule of Section 2 becomes\n\\chi = \\text{dark pieces} - \\text{holes},\nwhere a hole is a bright region completely surrounded by dark.\n\n\n\nFive small pictures and their Euler characteristic.\n\n\n\nχ large and positive: many separate dark pieces, like scattered bubbles or particles.\nχ near zero: a few solid pieces, or pieces with as many holes.\nχ negative: a connected dark network full of bright holes.\n\n(In our papers the count is written as dark pieces minus all bright regions, including the bright background around the edge, which typically lowers every value by one. Comparisons between pictures are unaffected.)",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#why-not-just-count-dark-pixels",
+    "href": "modules/05-euler-characteristic.html#why-not-just-count-dark-pixels",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "5 · Why not just count dark pixels?",
+    "text": "5 · Why not just count dark pixels?\nHow much dark there is says nothing about how it is arranged. The two snapshots below come from a simulated flock (the Vicsek model), where each dot is one moving particle (think of a bird) and both pictures contain the same number of particles. With little noise the particles gather into a few tight groups; with a lot of noise they scatter. Counted in the pictures as printed, the first has about 57 separate pieces and the second about 395. The count of pieces sees the difference immediately; the number of particles cannot.\n\n\n\nThe same flock at the same time step, at two noise levels (Roy, Mitra and Dutta 2025, Table 1, t = 351).",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#several-scales-the-euler-characteristic-curve",
+    "href": "modules/05-euler-characteristic.html#several-scales-the-euler-characteristic-curve",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "6 · Several scales: the Euler characteristic curve",
+    "text": "6 · Several scales: the Euler characteristic curve\nOne count depends on how closely you look. Two particles a pixel apart are “two pieces”, but they behave almost like one. So we coarsen the picture step by step: grow every dark piece by one pixel, recount, and repeat. For data that are points rather than pixels, the same idea works by drawing a disc of radius r around each point and letting r grow.\n\n\n\nCoarse-graining on a grid: (a) the original pixels; (b) the neighbors that will be added; (c) the picture one scale coarser. Pieces merge and small gaps close (Roy, Mitra and Dutta 2025, Fig. 1).\n\n\nIn the last two pictures of Section 4, two pieces close together merge after one step, and χ drops from 2 to 1. Pieces far apart merge later. The list of χ values across scales, the Euler characteristic curve, therefore records not only how many pieces there are but how far apart they are and how big the holes are.\nHere are real curves, from the scattered flock of Section 5. Each line is one snapshot. At scale 0 every particle is its own piece, so χ = 500, the number of particles. That is more than the 395 pieces counted in Section 5’s picture, because there the dots are drawn at a fixed size and dots that nearly touch already overlap; the curves count the particle positions themselves. As the discs around the particles grow, pieces merge and χ falls to about zero by scale 0.03. The curves for different times are not the same: how fast χ falls depends on how the particles are spread at that moment.\n\n\n\nEuler characteristic curves of the flock at high noise (η = 0.9), at eight time steps (Roy, Mitra and Dutta 2025, Fig. 11).",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#adding-time-the-euler-characteristic-surface",
+    "href": "modules/05-euler-characteristic.html#adding-time-the-euler-characteristic-surface",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "7 · Adding time: the Euler characteristic surface",
+    "text": "7 · Adding time: the Euler characteristic surface\nData from a moving system come as a sequence of snapshots: frames of a video, positions of particles, windows of a signal. Compute the Euler characteristic curve of each snapshot and stack them side by side:\n\neach column is one moment in time,\neach row is one scale,\neach cell is a count χ(scale, time).\n\nThis grid is the Euler characteristic surface (ECS). It turns a whole movie into one table of integers, and every cell can be checked by hand on one snapshot.\n\n\n\nFrom snapshots, to scales, to the surface (schematic).\n\n\nAnd a real one. In a simulated mixing flow, points are stirred and spread over time. Their surface rises steeply at small scales as the points separate into more and more pieces, and stays near zero at large scales, where everything has merged.\n\n\n\nEuler characteristic surface of a simulated mixing flow (a modified egg-beater flow): χ against scale r and time step t (Roy, Mitra and Dutta 2025, Fig. 7a).",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#comparing-two-systems",
+    "href": "modules/05-euler-characteristic.html#comparing-two-systems",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "8 · Comparing two systems",
+    "text": "8 · Comparing two systems\nTo compare two systems, subtract their surfaces cell by cell and add up the sizes of the differences. This is the Euler metric: zero when the surfaces agree, larger the more they differ. Once every system is a point at a known distance from every other, standard machine-learning tools (clustering, nearest neighbors, classifiers) can work with them.\nTwo properties make the surface practical:\n\nStable. A small change in the data, such as a little noise or a slight shift of the points, changes the surface only a little. This is proved, not just observed, so the surface can be trusted on noisy experimental data.\nCheap. It takes about as long to compute as to read the data, far less than related tools such as persistent homology.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#where-we-have-used-it",
+    "href": "modules/05-euler-characteristic.html#where-we-have-used-it",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "9 · Where we have used it",
+    "text": "9 · Where we have used it\n\nDrying droplets. A water droplet with tiny plastic beads, filmed as it evaporates. The curves change shape as the flow inside the droplet carries the beads.\n\n\n\n\nEuler characteristic curves of an evaporating droplet at four times, with the frames they came from (Roy, Mitra and Dutta 2025, Fig. 13).\n\n\n\nFlocks. As noise increases, the flock goes from ordered to disordered (left). The Euler metric between the noisy flock and the noise-free one changes its behavior near the same noise level (right): the topology registers the transition.\n\n\n\n\n(a) The usual measure of order in the flock against noise; (b) the Euler metric against the noise-free flock (Roy, Mitra and Dutta 2025, Fig. 14).\n\n\n\nHeartbeats (Session 6). Each heartbeat becomes a surface, and a boosted classifier sorts normal beats from abnormal ones.\nGas–liquid flow in pipes (Session 5). Each flow video becomes a surface, and the trials are grouped without labels.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#a-caution-from-our-own-work",
+    "href": "modules/05-euler-characteristic.html#a-caution-from-our-own-work",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "10 · A caution from our own work",
+    "text": "10 · A caution from our own work\nThe surface is only as good as the black-and-white picture it starts from. In the pipe-flow study, some videos were filmed in brighter light than others. With one fixed brightness threshold for every video, the surfaces partly recorded the lighting, and two of the divisions we first reported came from it. Setting the threshold separately for each video removed them. Session 5 tells that story; the lesson holds for any image-based method.",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#try-it-optional-colab",
+    "href": "modules/05-euler-characteristic.html#try-it-optional-colab",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "11 · Try it (optional, Colab)",
+    "text": "11 · Try it (optional, Colab)\nPaste this into a new Colab cell and run it. It builds a 20 × 20 picture with three dark pieces, two close together and one far off, then grows them and recounts.\nimport numpy as np\nfrom scipy import ndimage\n\ndef euler(img):\n    \"\"\"img: 1 = dark pixel, 0 = bright pixel. Returns pieces - holes.\"\"\"\n    pieces = ndimage.label(img, structure=np.ones((3, 3)))[1]\n    bright, n = ndimage.label(1 - img, structure=[[0, 1, 0], [1, 1, 1], [0, 1, 0]])\n    border = np.concatenate([bright[0], bright[-1], bright[:, 0], bright[:, -1]])\n    holes = n - len(set(border) - {0})      # bright regions not touching the edge\n    return pieces - holes\n\nimg = np.zeros((20, 20), int)\nimg[8:12, 4:7] = 1     # one dark piece\nimg[8:12, 9:12] = 1    # a second piece, two pixels away\nimg[3:5, 15:17] = 1    # a small third piece, far off\n\ngrown = img\nfor scale in range(4):\n    print(\"scale\", scale, \" chi =\", euler(grown))\n    grown = ndimage.binary_dilation(grown, np.ones((3, 3))).astype(int)  # grow by one pixel\nYou should see χ = 3, 2, 1, 1. At scale 1 the close pair merges; at scale 2 the far piece joins. Now cut a hole in the first piece by adding the line img[9:11, 5] = 0 before the loop, and predict the first number before you run it.\n(Dark pieces may touch at corners and bright regions may not, so that a diagonal line of dark pixels is not also counted as a gap. The research code avoids this choice by using a hexagonal grid.)",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#questions-to-think-about",
+    "href": "modules/05-euler-characteristic.html#questions-to-think-about",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "12 · Questions to think about",
+    "text": "12 · Questions to think about\n\nWhat is χ of the letters A, B and C drawn as solid dark strokes?\nA picture shows one large dark region with forty small bright specks inside it. What is χ? What if the specks were dark on a bright background instead?\nWhy might two videos of the same flow give different surfaces if the camera is moved?\nThe surface ignores where in the frame each piece is. When could that be an advantage, and when a weakness?",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/05-euler-characteristic.html#further-reading",
+    "href": "modules/05-euler-characteristic.html#further-reading",
+    "title": "5 · The Euler characteristic, from counting to surfaces",
+    "section": "Further reading",
+    "text": "Further reading\n\nR. Ghrist, Elementary Applied Topology, CreateSpace (2014), Chapter 3.\nA. Roy, A. J. Mitra and T. Dutta, “Euler Characteristic Surfaces: A Stable Multiscale Topological Summary of Time Series Data,” La Matematica 4 (2025) 735–763. https://doi.org/10.1007/s44007-025-00165-x\nA. Roy, R. Haque, A. Mitra, M. D. Choudhury, S. Tarafdar and T. Dutta, “Understanding flow features in drying droplets via Euler characteristic surfaces: a topological tool,” Physics of Fluids 32(12) (2020).\nA. Roy, R. Haque, A. Mitra, S. Tarafdar and T. Dutta, “Characterizing fluid dynamical systems using Euler characteristic surface and Euler metric,” Physics of Fluids 35(8) (2023).\nB. N. Sharma, V. Mandal, S. R. Luwang, Md. Nurujjaman, A. Mitra and S. Majhi, “Interpretable Classification of Time Series Using Euler Characteristic Surfaces,” Scientific Reports (2026). https://doi.org/10.1038/s41598-026-64177-5\nB. Koenig, S. Majhi, A. Mitra, A. Stein and B. Todd, “Unsupervised Topological Characterization of Slug, Churn and Annular Flow in Small-Diameter Vertical Pipes Using Euler Characteristic Surfaces,” under revision, International Journal of Multiphase Flow. https://arxiv.org/abs/2604.06167",
+    "crumbs": [
+      "Optional reading",
+      "5 · The Euler characteristic, from counting to surfaces"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html",
+    "href": "modules/03-learning.html",
+    "title": "3 · What learning means",
+    "section": "",
+    "text": "A model is a formula with adjustable knobs. Training turns the knobs until the formula’s outputs match the answers in the data you give it. That is all “learning” means here, and it has an uncomfortable consequence: a flexible enough model can match any training data perfectly, noise included. So a model’s score on its own training data tells you how hard it tried, not how good it is.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#learning-is-fitting-and-fitting-is-easy",
+    "href": "modules/03-learning.html#learning-is-fitting-and-fitting-is-easy",
+    "title": "3 · What learning means",
+    "section": "",
+    "text": "A model is a formula with adjustable knobs. Training turns the knobs until the formula’s outputs match the answers in the data you give it. That is all “learning” means here, and it has an uncomfortable consequence: a flexible enough model can match any training data perfectly, noise included. So a model’s score on its own training data tells you how hard it tried, not how good it is.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#training-data-and-test-data",
+    "href": "modules/03-learning.html#training-data-and-test-data",
+    "title": "3 · What learning means",
+    "section": "Training data and test data",
+    "text": "Training data and test data\nThe only honest measure of a model is how it does on data it has not seen. So the first thing to do with a dataset is to set part of it aside:\n\nthe training set, on which the model is fitted;\nthe test set, locked away and used once, at the end, to score the model.\n\nA typical split is 75/25. The test set stands in for the future, meaning the machines that have not run yet and the shifts that have not happened yet, which is the only data anyone actually cares about.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#overfitting-in-one-picture",
+    "href": "modules/03-learning.html#overfitting-in-one-picture",
+    "title": "3 · What learning means",
+    "section": "Overfitting in one picture",
+    "text": "Overfitting in one picture\nFit polynomials of increasing degree to twenty noisy points from a smooth curve, then measure the error on 500 points the fits never saw:\n\n\n\nPolynomial fits of degree 1, 3 and 12, and training and test error by degree\n\n\nAs the degree rises, training error only falls, because every extra knob can only help match those twenty points. Test error falls, then rises, and erratically: degree 12 passes close to every training point by bending around the noise, which will not repeat. That rise is overfitting.\nThe same thing happens with trees: a tree allowed to ask enough questions can give almost every training row its own leaf. In Session 3 on December 10 you will see one score perfectly on the runs it was fitted to and worse on new ones.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#why-accuracy-misleads",
+    "href": "modules/03-learning.html#why-accuracy-misleads",
+    "title": "3 · What learning means",
+    "section": "Why accuracy misleads",
+    "text": "Why accuracy misleads\nAccuracy is the fraction of predictions that are right. On the machine data from Module 2, the model “predict no failure, always” is 97% accurate. It has never caught a failure, and it never will.\nWhen one class is rare, ask about each class separately:\n\nRecall (hit rate): of the cases that really were failures, what fraction did the model flag?\nSpecificity: of the cases that really were fine, what fraction did the model clear?\nBalanced accuracy is their average. The always-“no” model scores exactly 0.5, a coin toss, which is the right verdict.\n\nThat is why, in Session 3 on December 10, we judge the machine models by balanced accuracy as well as accuracy.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/03-learning.html#optional-the-textbook-version",
+    "href": "modules/03-learning.html#optional-the-textbook-version",
+    "title": "3 · What learning means",
+    "section": "Optional: the textbook version",
+    "text": "Optional: the textbook version\nAn Introduction to Statistical Learning, with Applications in Python (James, Witten, Hastie, Tibshirani and Taylor) is free at statlearning.com. Section 2.2 (“Assessing Model Accuracy”) covers this module in more depth. It is the best next book if you enjoy this course.",
+    "crumbs": [
+      "Optional reading",
+      "3 · What learning means"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html",
+    "href": "modules/01-python-numpy.html",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "",
+    "text": "You will not become a programmer this week. You only need to read a few lines of Python on December 10 and change them with confidence. This page covers the six ideas that make that possible. You do not need to run anything; on the night, you will.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#values-variables-and-arithmetic",
+    "href": "modules/01-python-numpy.html#values-variables-and-arithmetic",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "1 · Values, variables and arithmetic",
+    "text": "1 · Values, variables and arithmetic\nA variable is a name for a value. = gives the name to the value; it is not an equation.\ntorque_Nm = 42.8\nspeed_rpm = 1551\nomega = speed_rpm * 2 * 3.14159 / 60     # rad/s\npower_W = torque_Nm * omega\n* multiplies, / divides, and ** is a power (2 ** 10 is 1024). Everything after a # is a comment, meaning a note for humans that Python ignores. Long, descriptive names (torque_Nm, not t) cost nothing and make code readable a week later.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#functions",
+    "href": "modules/01-python-numpy.html#functions",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "2 · Functions",
+    "text": "2 · Functions\nWhen you compute the same thing more than once, give the computation a name:\ndef power(torque_Nm, speed_rpm):\n    omega = speed_rpm * 2 * 3.14159 / 60\n    return torque_Nm * omega\n\npower(42.8, 1551)     # 6951.6...\npower(60, 1300)       # 8168.1...\nThe indented lines are the body. return hands the result back to whoever called the function. A function that only prints its answer gives nothing back that the next line can use; this is the most common slip in a first function.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#lists-and-loops",
+    "href": "modules/01-python-numpy.html#lists-and-loops",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "3 · Lists and loops",
+    "text": "3 · Lists and loops\nA list holds values in order. A for loop runs its indented body once per item.\ntemps_C = [24.9, 25.0, 25.1]\ntemps_K = []                    # an empty list\nfor t in temps_C:\n    temps_K.append(t + 273.15)  # add one item to the end\nAfter the loop, temps_K holds 298.05, 298.15 and 298.25. (Python may show the first as 298.04999999999995: computers store most decimals as the nearest binary fraction, so the last digits can be off by a hair. It is the same number for any engineering purpose.) Loops are how you would do this in most languages. In data work you will rarely write one, because of the next idea.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#numpy-arrays-arithmetic-on-everything-at-once",
+    "href": "modules/01-python-numpy.html#numpy-arrays-arithmetic-on-everything-at-once",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "4 · NumPy arrays: arithmetic on everything at once",
+    "text": "4 · NumPy arrays: arithmetic on everything at once\nNumPy is Python’s library for arrays of numbers. An array does arithmetic on every element at once, with no loop:\nimport numpy as np\n\nt_C = np.array([24.9, 25.0, 25.1])\nt_K = t_C + 273.15             # array([298.05, 298.15, 298.25])\nimport numpy as np loads the library under the short name np; it is the first line of almost every data notebook. Besides being shorter than the loop, array arithmetic is also much faster: tens of times faster on a million readings.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#a-dataset-is-a-matrix",
+    "href": "modules/01-python-numpy.html#a-dataset-is-a-matrix",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "5 · A dataset is a matrix",
+    "text": "5 · A dataset is a matrix\nMost data you will meet is a table: one row per observation (a machine run, a shift, a sample) and one column per measurement. In NumPy that is a 2-D array:\nX = np.array([\n    [42.8, 1551, 0],     # torque, speed, tool wear: run 1\n    [46.3, 1408, 3],     # run 2\n    [49.4, 1498, 5],     # run 3\n])\nX.shape          # (3, 3): 3 rows, 3 columns\nX[0, :]          # row 0, all columns:     array([42.8, 1551., 0.])\nX[:, 0]          # all rows, column 0:     array([42.8, 46.3, 49.4])\nX.mean(axis=0)   # mean down the rows, one number per column\nPositions count from 0. Inside the square brackets, the part before the comma picks rows and the part after picks columns, and : means “all of them”. axis=0 means “collapse the rows”, which leaves one number per column. The data on December 10 are exactly this, with column names attached (Module 2).",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "modules/01-python-numpy.html#masks-asking-questions-of-data",
+    "href": "modules/01-python-numpy.html#masks-asking-questions-of-data",
+    "title": "1 · Python and NumPy, just enough",
+    "section": "6 · Masks: asking questions of data",
+    "text": "6 · Masks: asking questions of data\nA comparison on an array gives an array of True/False:\nhigh = X[:, 0] &gt; 45        # array([False,  True,  True])\nhigh.sum()                 # 2: True counts as 1\nX[high, 2]                 # tool wear of the high-torque runs: array([3., 5.])\nX[high, 2].mean()          # 4.0\nAn array like high is called a mask. Indexing with a mask keeps the rows where it is True. (A notebook may display these answers as np.int64(2) and np.float64(4.0): the same numbers, labeled with the type NumPy stores them as.) Masks are how you ask a dataset questions like “how many machines ran above 45 N·m, and how worn were their tools?” Most of Module 2 is this idea, with nicer syntax.",
+    "crumbs": [
+      "Optional reading",
+      "1 · Python and NumPy, just enough"
+    ]
+  },
+  {
+    "objectID": "enroll.html",
+    "href": "enroll.html",
+    "title": "Enrollment",
+    "section": "",
+    "text": "Enrollment has closed, but walk-ins are welcome. If you did not enroll, come anyway: Thursday, December 10, 5:00–8:00 pm (Mountain), in SE 308.\nBring a charged laptop (not a tablet or phone) and a Google account. To be ready when we start, run through Getting started with Colab beforehand; it takes two minutes. The reading is optional.",
+    "crumbs": [
+      "Enrollment closed · walk-ins welcome"
+    ]
+  },
+  {
+    "objectID": "colab.html",
+    "href": "colab.html",
+    "title": "Getting started with Colab",
+    "section": "",
+    "text": "Every notebook in this course runs in Google Colab: Python in your browser, on Google’s computers, with almost every library we need already installed (the one that is not, Session 6’s notebook installs in its first cell). There is nothing to download.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#what-you-need",
+    "href": "colab.html#what-you-need",
+    "title": "Getting started with Colab",
+    "section": "What you need",
+    "text": "What you need\n\nA laptop with Chrome, Firefox, Edge or Safari. A Chromebook is fine. Phones and tablets are not: you will be typing code.\nA Google account. Any free Gmail account works. If you do not have one, create one at accounts.google.com; it takes two minutes.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#run-the-check-notebook-now",
+    "href": "colab.html#run-the-check-notebook-now",
+    "title": "Getting started with Colab",
+    "section": "Run the check notebook now",
+    "text": "Run the check notebook now\n 00-colab-check.ipynb\n\nClick the button above. The notebook opens in Colab. Sign in to your Google account if asked.\nClick the code cell and press Shift + Enter.\nColab may warn that this notebook was not authored by Google. Click Run anyway. (It was authored by us.)\nAfter a few seconds you should see a line ending in “you are ready for Thursday.”\n\nIf you see something else, email Atish Mitra, amitra@mtech.edu with a screenshot. We would much rather fix it before Thursday than at 5:05 pm on the night.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#six-things-worth-knowing",
+    "href": "colab.html#six-things-worth-knowing",
+    "title": "Getting started with Colab",
+    "section": "Six things worth knowing",
+    "text": "Six things worth knowing\n1 · Save your own copy. A notebook opened from a link is a scratch copy: Colab lets you run and edit it, but does not keep your changes. Before you start typing, choose File → Save a copy in Drive. Your copy opens in a new tab; work there.\n2 · Run cells top to bottom. Shift + Enter runs a cell and moves to the next one. Runtime → Run all runs everything. A cell can only use what earlier cells have created, so a NameError: name 'np' is not defined almost always means you skipped a cell above. Scroll up and run it.\n3 · Replace every .... Cells marked Your turn contain ... where your code goes. We give you a few minutes for each, then show one way to do it.\n4 · Colab forgets when idle. After a while without activity, Colab disconnects and forgets every variable (your saved code is fine). When you come back, use Runtime → Run before on the cell you are working on, or simply run all.\n5 · Two notebooks at a time. Colab runs at most two notebooks at once for each account. If it says “Too many sessions”, go to the older notebook’s tab and choose Runtime → Disconnect and delete runtime, then try again.\n6 · The AI assistant. Colab has a built-in assistant (Gemini). You are welcome to use it on the night; if you do, check what it suggests the way we check every model: against a plain baseline.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "colab.html#if-colab-will-not-work-for-you",
+    "href": "colab.html#if-colab-will-not-work-for-you",
+    "title": "Getting started with Colab",
+    "section": "If Colab will not work for you",
+    "text": "If Colab will not work for you\nTell us by Wednesday, December 9, and say what went wrong (no Google account, a school-managed laptop that blocks Colab, no laptop at all). There are workarounds for each of these, but they take a little time to arrange.",
+    "crumbs": [
+      "Getting started with Colab"
+    ]
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data and credits",
+    "section": "",
+    "text": "Machines (machines.csv), used in the reading and Sessions 2–3. S. Matzka (2020), AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, doi:10.24432/C5HS5C. Licensed CC BY 4.0. Changes: columns renamed, the row index dropped, and 149 readings (37 air temperatures, 112 tool-wear values) blanked at random for the missing-value exercise.\nSeismic bumps (bumps.csv), used in the extra case study. M. Sikora and Ł. Wróbel (2010), seismic-bumps, UCI Machine Learning Repository, doi:10.24432/C5W902. Licensed CC BY 4.0. Changes: columns renamed, three constant columns dropped, and the shift type spelled out.\nBlack boxes (vendor-runs.csv, our-runs.csv, next-month-runs.csv, blackbox.py), used in Session 1. Simulated for this workshop: 4,000 runs of a milling line in which the chance of a failure rises with torque and tool wear, and four rule-based predictors. In the first month the old tools ran on line 2; in the second they did not.\nFlow video (flow-trial30-mid.mp4, flow-mid-summary.csv), used in Session 5’s notebook. The video (trial 30, middle station, 2-inch tube, 28 SCFM air, 4 gpm water) is from the Montana Tech Vertical Flow Loop, published with M. Malin’s thesis (Montana Technological University, 2019) as a supplementary file. The table summarizes the Euler characteristic surfaces and dark area fractions of the 35 middle-station videos, as computed for B. Koenig, S. Majhi, A. Mitra, A. Stein and B. Todd, arXiv:2604.06167. Changes: the video is unchanged; the table keeps only the mean, standard deviation, maximum and minimum of each measure at each scale.\nHeartbeats (ecg-train.csv, ecg-test.csv), used in Session 6. ECG5000, from the UCR Time Series Classification Archive: H. A. Dau et al., “The UCR Time Series Archive”, IEEE/CAA Journal of Automatica Sinica 6(6), 1293–1305 (2019). The beats come from the BIDMC Congestive Heart Failure Database (D. S. Baim et al., 1986) on PhysioNet (A. L. Goldberger et al., Circulation 101(23), e215–e220, 2000), licensed Open Data Commons Attribution 1.0. Changes: only the two most common classes kept (normal; R-on-T premature ventricular contraction), as in the Session 6 paper; UCR’s train/test split; values rounded to 4 decimals.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#datasets",
+    "href": "data.html#datasets",
+    "title": "Data and credits",
+    "section": "",
+    "text": "Machines (machines.csv), used in the reading and Sessions 2–3. S. Matzka (2020), AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, doi:10.24432/C5HS5C. Licensed CC BY 4.0. Changes: columns renamed, the row index dropped, and 149 readings (37 air temperatures, 112 tool-wear values) blanked at random for the missing-value exercise.\nSeismic bumps (bumps.csv), used in the extra case study. M. Sikora and Ł. Wróbel (2010), seismic-bumps, UCI Machine Learning Repository, doi:10.24432/C5W902. Licensed CC BY 4.0. Changes: columns renamed, three constant columns dropped, and the shift type spelled out.\nBlack boxes (vendor-runs.csv, our-runs.csv, next-month-runs.csv, blackbox.py), used in Session 1. Simulated for this workshop: 4,000 runs of a milling line in which the chance of a failure rises with torque and tool wear, and four rule-based predictors. In the first month the old tools ran on line 2; in the second they did not.\nFlow video (flow-trial30-mid.mp4, flow-mid-summary.csv), used in Session 5’s notebook. The video (trial 30, middle station, 2-inch tube, 28 SCFM air, 4 gpm water) is from the Montana Tech Vertical Flow Loop, published with M. Malin’s thesis (Montana Technological University, 2019) as a supplementary file. The table summarizes the Euler characteristic surfaces and dark area fractions of the 35 middle-station videos, as computed for B. Koenig, S. Majhi, A. Mitra, A. Stein and B. Todd, arXiv:2604.06167. Changes: the video is unchanged; the table keeps only the mean, standard deviation, maximum and minimum of each measure at each scale.\nHeartbeats (ecg-train.csv, ecg-test.csv), used in Session 6. ECG5000, from the UCR Time Series Classification Archive: H. A. Dau et al., “The UCR Time Series Archive”, IEEE/CAA Journal of Automatica Sinica 6(6), 1293–1305 (2019). The beats come from the BIDMC Congestive Heart Failure Database (D. S. Baim et al., 1986) on PhysioNet (A. L. Goldberger et al., Circulation 101(23), e215–e220, 2000), licensed Open Data Commons Attribution 1.0. Changes: only the two most common classes kept (normal; R-on-T premature ventricular contraction), as in the Session 6 paper; UCR’s train/test split; values rounded to 4 decimals.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#images",
+    "href": "data.html#images",
+    "title": "Data and credits",
+    "section": "Images",
+    "text": "Images\nThe figures Counting pieces and loops as the scale grows (Sessions 5 and 6) and the polynomial overfitting plot (reading, page 3) were made for this workshop.\nLanding-page photograph: Butte, Montana, USA, by James St. John, Wikimedia Commons, licensed CC BY 2.0; resized and darkened.\nThe Montana Technological University wordmark is the university’s own and is used here for a university event.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "data.html#reading",
+    "href": "data.html#reading",
+    "title": "Data and credits",
+    "section": "Reading",
+    "text": "Reading\nParts of the reading are adapted from Sushovan Majhi’s lecture notes for DATS 6103, Introduction to Data Mining, at George Washington University. The recommended next book is James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning, with Applications in Python (Springer, 2023), free at statlearning.com.",
+    "crumbs": [
+      "Data and credits"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Lance College AI/ML Workshop",
+    "section": "",
+    "text": "Thursday, December 10, 5:00–8:00 pm (Mountain) · pizza break included\n    Enrollment closed · walk-ins welcome →\n  \n  Butte, Montana · James St. John, CC BY 2.0\nA hands-on introduction to machine learning for Lance College students, undergraduate and graduate, graduating in Fall 2026 or Spring 2027. In one evening we build models on real data (milling machines, drone images of mine tailings, gas–liquid flow in vertical pipes, and heartbeats) and learn to read what each one has learned, so you can explain a model’s answer instead of taking it on trust. No programming experience is needed.\nEverything runs in Google Colab from a link, so there is nothing to install. Bring a laptop. Pizza is provided.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#at-a-glance",
+    "href": "index.html#at-a-glance",
+    "title": "Lance College AI/ML Workshop",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\nWhen\nThursday, December 10, 5:00–8:00 pm Mountain, with a pizza break\n\n\nWhere\nSE 308\n\n\nWho\nLance College students graduating Fall 2026 or Spring 2027; up to 30 places\n\n\nBring\nA charged laptop (not a tablet or phone) and a Google account\n\n\nBefore\nRun the two-minute Colab check. The reading is optional.\n\n\nQuestions\nAtish Mitra, amitra@mtech.edu",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#the-evening",
+    "href": "index.html#the-evening",
+    "title": "Lance College AI/ML Workshop",
+    "section": "The evening",
+    "text": "The evening\n\n\n\n\n\n\n\n\nTime\nSession\n\n\n\n\n\n5:00–5:05\nWelcome\nDean Jack Skinner\n\n\n5:05–5:35\n1 · Judging a black box: classification, the confusion matrix, and what goes wrong\nSushovan Majhi\n\n\n5:35–5:55\n2 · A first look at engineering data\nAtish Mitra\n\n\n5:55–6:25\n3 · Two readable models: logistic regression and decision trees\nSushovan Majhi\n\n\n6:25–6:50\nPizza break\n\n\n\n6:50–7:10\n4 · Spectral signatures: mapping mine tailings from a drone\nRaja Nagisetty\n\n\n7:10–7:30\n5 · Learning without labels: flow regimes from video\nAtish Mitra\n\n\n7:30–7:50\n6 · Many small trees: boosting on heartbeat shapes\nSushovan Majhi\n\n\n7:50–8:00\nQuestions and close\n\n\n\n\nThe evening has one question running through it: what did the model learn, in engineering terms? Four case studies answer it: machine runs, drone images of mine tailings, flow regimes found without labels, and heartbeats. You run the same notebooks on your laptop as we go. See The evening.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#optional-reading",
+    "href": "index.html#optional-reading",
+    "title": "Lance College AI/ML Workshop",
+    "section": "Optional reading",
+    "text": "Optional reading\nFive short modules, about an hour and a half in all, if you would like a head start. Nothing to submit; the workshop does not assume you have read them.\n\nPython and NumPy, just enough (20 min)\nPandas and a first look at data (15 min)\nWhat learning means (15 min)\nThe two models you will meet (20 min)\nThe Euler characteristic, from counting to surfaces (25 min)",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#instructors",
+    "href": "index.html#instructors",
+    "title": "Lance College AI/ML Workshop",
+    "section": "Instructors",
+    "text": "Instructors\nAtish Mitra, Professor, Montana Technological University · Raja Nagisetty, Professor and Department Head, Environmental Engineering, Montana Technological University · Sushovan Majhi, George Washington University",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html",
+    "href": "modules/02-pandas.html",
+    "title": "2 · Pandas and a first look at data",
+    "section": "",
+    "text": "NumPy arrays are numbers in a grid. Real data have column names, mixed types (a product grade is a letter, not a number) and holes. Pandas handles all three. Its table is called a DataFrame.",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#the-data-you-will-use",
+    "href": "modules/02-pandas.html#the-data-you-will-use",
+    "title": "2 · Pandas and a first look at data",
+    "section": "The data you will use",
+    "text": "The data you will use\nTen thousand runs of a milling machine, from a predictive-maintenance study.1 Each run records\n\n\n\n\n\n\n\ncolumn\nmeaning\n\n\n\n\nproduct_id, quality\nthe part being made, and its grade: L, M or H\n\n\nair_temp_K, process_temp_K\nair and process temperature (kelvin)\n\n\nspeed_rpm, torque_Nm\nspindle speed and torque\n\n\ntool_wear_min\nhow long the cutting tool has been in use\n\n\nfailure\n1 if the machine failed on this run, 0 if not\n\n\ntool_wear_failure … random_failure\nwhich kind of failure, if any",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#loading-and-looking",
+    "href": "modules/02-pandas.html#loading-and-looking",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Loading and looking",
+    "text": "Loading and looking\nimport pandas as pd\nmachines = pd.read_csv(\"https://raw.githubusercontent.com/sushovan4/mtech-ml/gh-pages/data/machines.csv\")\n\nmachines.head()       # first five rows\nmachines.shape        # (10000, 13)\nmachines.info()       # every column: its type and how many values are present\nA column is pulled out by name, and a mask works just as in NumPy:\nmachines[\"torque_Nm\"]                         # one column (a \"Series\")\nmachines[\"torque_Nm\"].mean()                  # its mean\nfailed = machines[machines[\"failure\"] == 1]   # only the rows that failed",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#missing-values",
+    "href": "modules/02-pandas.html#missing-values",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Missing values",
+    "text": "Missing values\nmachines.isna().sum()     # missing values per column\nisna() marks each missing cell True, and sum() counts them column by column, the same mask-and-count idea as in Module 1. Pandas skips missing values when it averages, but most models refuse to run on them, so on December 10 we decide what to do about them.",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#summaries",
+    "href": "modules/02-pandas.html#summaries",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Summaries",
+    "text": "Summaries\nmachines.describe()                  # count, mean, spread, quartiles of every numeric column\nmachines[\"quality\"].value_counts()   # how many L, M and H\nmachines[\"failure\"].mean()           # mean of a 0/1 column = fraction of 1s = failure rate",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#one-groupby",
+    "href": "modules/02-pandas.html#one-groupby",
+    "title": "2 · Pandas and a first look at data",
+    "section": "One groupby",
+    "text": "One groupby\nThe most useful sentence in pandas is split by a column, summarize each group, put the results side by side:\nmachines.groupby(\"quality\")[\"failure\"].mean()\nThat one line gives the failure rate of each quality grade. Read it as “group the rows by quality; in each group, take the failure column; average it.”",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#two-plots",
+    "href": "modules/02-pandas.html#two-plots",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Two plots",
+    "text": "Two plots\nA plot should answer a question. On December 10 we ask two:\n\nDo failing machines run at higher torque? Overlay the torque histograms of failed and ok runs.\nWhere in the speed–torque plane do failures happen? A scatter plot colored by failure.\n\nThe second plot has a surprise in it. Look carefully, because it decides which model wins on December 10.",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/02-pandas.html#footnotes",
+    "href": "modules/02-pandas.html#footnotes",
+    "title": "2 · Pandas and a first look at data",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nS. Matzka, AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository (CC BY 4.0). The readings are synthetic, generated to reflect real predictive-maintenance data from industry. We renamed the columns and blanked 149 readings at random, so there are missing values to find. See Data and credits.↩︎",
+    "crumbs": [
+      "Optional reading",
+      "2 · Pandas and a first look at data"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html",
+    "href": "modules/04-two-models.html",
+    "title": "4 · The two models you will meet",
+    "section": "",
+    "text": "Machine learning has hundreds of models. On December 10 we start from two, because both can be read: you can look at a fitted model and say, in an engineer’s words, what it has learned. When a model makes a call about a machine or a patient, someone has to be able to defend that call.\nBoth models here are classifiers: given a row of measurements, they predict a class (a machine run that is ok or fails; a heartbeat that is normal or abnormal).",
+    "crumbs": [
+      "Optional reading",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#decision-trees-read-as-a-picture",
+    "href": "modules/04-two-models.html#decision-trees-read-as-a-picture",
+    "title": "4 · The two models you will meet",
+    "section": "Decision trees: read as a picture",
+    "text": "Decision trees: read as a picture\nA decision tree is a flowchart of yes/no questions about the features:\n                    torque ≤ 65 N·m ?\n                  yes /           \\ no\n          torque ≤ 13 N·m ?     speed ≤ 1228 rpm ?\n           yes /    \\ no          yes /    \\ no\n        FAILURE      ok             ok     FAILURE\nTo predict, start at the top and follow the answers down to a leaf; the leaf’s majority class is the prediction. The tree above was fitted to the Module 2 machine data with at most two questions per prediction. It flags failure at very low torque, and at very high torque unless the spindle is turning unusually slowly (only 0.2% of runs are below 1,228 rpm): the two ends of the scatter plot.\nHow it is fitted. At each box, the algorithm tries every feature and every threshold, and keeps the single question that best separates failures from ok runs. Then it repeats inside each branch.\nThe knob that matters is max_depth, the most questions in a row. A shallow tree is easy to read and may miss patterns. A deep tree can memorize the training data, which is Module 3’s overfitting again. The smallest tree of all asks a single question; it is called a stump, and it comes back in Session 6.",
+    "crumbs": [
+      "Optional reading",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#logistic-regression-read-as-coefficients",
+    "href": "modules/04-two-models.html#logistic-regression-read-as-coefficients",
+    "title": "4 · The two models you will meet",
+    "section": "Logistic regression: read as coefficients",
+    "text": "Logistic regression: read as coefficients\nLogistic regression gives each feature a coefficient b_j and adds the features up:\n\\text{score} = b_0 + b_1 x_1 + b_2 x_2 + \\cdots\nThe score is turned into a probability of failure between 0 and 1 (by the S-shaped logistic function), and the model predicts failure when that probability is above 0.5.\nReading it:\n\nA positive coefficient means more of that feature raises the predicted risk; a negative one lowers it.\nIf the features are first standardized (each rescaled to mean 0 and spread 1), the coefficients are comparable: a longer bar means a stronger effect per typical change in that feature.\n\nWhat it cannot do is say “both ends are bad”. Each coefficient pushes in one direction only. If risk is high at low torque and at high torque, a single torque coefficient cannot capture both, though a tree can.",
+    "crumbs": [
+      "Optional reading",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#side-by-side",
+    "href": "modules/04-two-models.html#side-by-side",
+    "title": "4 · The two models you will meet",
+    "section": "Side by side",
+    "text": "Side by side\n\n\n\n\n\n\n\n\n\nLogistic regression\nDecision tree\n\n\n\n\nYou read it as\none signed number per feature\na flowchart of questions\n\n\nCaptures\nsteady “more X, more risk” effects\nthresholds; both-ends patterns; interactions\n\n\nGoes wrong when\neffects are not one-directional\nit is allowed to grow too deep\n\n\nNeeds scaling to read\nyes, standardize first\nno",
+    "crumbs": [
+      "Optional reading",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "modules/04-two-models.html#after-the-break",
+    "href": "modules/04-two-models.html#after-the-break",
+    "title": "4 · The two models you will meet",
+    "section": "After the break",
+    "text": "After the break\nThe second half of the evening builds on these two. Session 4 maps mine tailings from drone images. Session 5 groups flow videos without labels, so there is no “failure” column to learn from at all. Session 6 takes the stump and combines many of them, a method called boosting, to classify heartbeats.",
+    "crumbs": [
+      "Optional reading",
+      "4 · The two models you will meet"
+    ]
+  },
+  {
+    "objectID": "workshop/extra-mine.html",
+    "href": "workshop/extra-mine.html",
+    "title": "Extra: the next shift in a coal mine",
+    "section": "",
+    "text": "Will the next shift in a coal mine see a dangerous seismic bump? Each row of the data is one 8-hour shift at a longwall: what the geophones recorded, and the hazard grades assigned by three assessment methods. You build models that predict whether the next shift is hazardous, and read what they have learned. It builds on Sessions 1–3.\n20-extra-mine.ipynb",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Extra: the next shift in a coal mine"
+    ]
+  },
+  {
+    "objectID": "workshop/extra-mine.html#what-happens-in-the-notebook",
+    "href": "workshop/extra-mine.html#what-happens-in-the-notebook",
+    "title": "Extra: the next shift in a coal mine",
+    "section": "What happens in the notebook",
+    "text": "What happens in the notebook\n\nA model that looks right. 93% accurate, and it flags no shift at all.\nWhat an AI assistant tends to suggest. A more powerful model, which makes the same mistake.\nTelling the model what a miss costs, and scoring with a number that sees misses.\nReading the coefficients, carefully. Two near-copies of one measurement with opposite signs.\nA tree you can check by hand. A two-question rule, and a fully grown tree that memorizes.\nOpening the test set once. The number to report.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Extra: the next shift in a coal mine"
+    ]
+  },
+  {
+    "objectID": "workshop/extra-mine.html#the-data",
+    "href": "workshop/extra-mine.html#the-data",
+    "title": "Extra: the next shift in a coal mine",
+    "section": "The data",
+    "text": "The data\nAll 2,584 shifts: bumps.csv.\n\n\n\n\n\n\n\ncolumn\nmeaning\n\n\n\n\nseismic_hazard, acoustic_hazard, geophone_hazard\nhazard grade from three assessment methods: a (lowest) to d\n\n\nshift\nmining (coal-getting) or preparation\n\n\ngeophone_energy, geophone_pulses\nseismic energy and pulse count recorded this shift\n\n\ngeophone_energy_dev, geophone_pulses_dev\nthe same, as % deviation from the last eight shifts\n\n\nbumps, bumps_e2 … bumps_e5\nbumps this shift; total and by energy band (10² J, 10³ J, …)\n\n\nbump_energy, max_bump_energy\ntotal and largest bump energy this shift (J)\n\n\nhazardous\n1 if the next shift saw a bump above 10⁴ J\n\n\n\nSource: M. Sikora and Ł. Wróbel, seismic-bumps, UCI Machine Learning Repository (CC BY 4.0). The data come from a Polish coal mine. See Data and credits.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Extra: the next shift in a coal mine"
+    ]
+  },
+  {
+    "objectID": "workshop/heartbeats.html",
+    "href": "workshop/heartbeats.html",
+    "title": "6 · Many small trees: boosting on heartbeat shapes",
+    "section": "",
+    "text": "Each heartbeat in this data is 140 samples of an electrocardiogram. Most are normal; some are an R-on-T premature ventricular contraction, an early beat that can trigger a dangerous rhythm. We turn each beat into a shape, describe the shape with an Euler characteristic surface (the same idea as in Session 5), and ask:\n\nhow far one question about one cell of that surface gets, the stump from Session 3;\nwhat AdaBoost, which combines 36 such questions, adds. We build it by hand in three lines and check that scikit-learn’s version picks the same stumps (its votes are exactly twice ours, because it leaves out a ½); and\nwhat a plain model on the raw signal does, because a baseline tells you what the clever part is buying.\n\nA boosted model is a weighted vote of simple questions, and you can read every question.\n 12-heartbeats.ipynb\n\n\n\nCounting pieces and loops as the scale grows\n\n\nFor the idea behind the surface, from counting pieces to whole surfaces, see the optional reading The Euler characteristic, from counting to surfaces.\nPaper: B. N. Sharma, V. Mandal, S. R. Luwang, Md. Nurujjaman, A. Mitra and S. Majhi, Interpretable Classification of Time Series Using Euler Characteristic Surfaces, Scientific Reports (2026), doi:10.1038/s41598-026-64177-5. Data: ecg-train.csv, ecg-test.csv; see Data and credits.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "6 · Many small trees: boosting on heartbeat shapes"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#tonight",
+    "href": "workshop/slides.html#tonight",
+    "title": "Reading what a model learned",
+    "section": "Tonight",
+    "text": "Tonight\n\n\n\n\n\n\n\n\n5:05\n1 · Judging a black box\nSushovan Majhi\n\n\n5:35\n2 · A first look at engineering data\nAtish Mitra\n\n\n5:55\n3 · Two readable models\nSushovan Majhi\n\n\n6:25\nPizza break\n\n\n\n6:50\n4 · Spectral signatures: mapping mine tailings from a drone\nRaja Nagisetty\n\n\n7:10\n5 · Learning without labels: flow regimes from video\nAtish Mitra\n\n\n7:30\n6 · Many small trees: boosting on heartbeat shapes\nSushovan Majhi\n\n\n7:50\nQuestions and close\n\n\n\n\nCourse site: smajhi.com/mtech-ml",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#one-flower-one-point",
+    "href": "workshop/slides.html#one-flower-one-point",
+    "title": "Reading what a model learned",
+    "section": "One flower, one point",
+    "text": "One flower, one point\n\n\n\n\n\n\n\n\n\nYour call: could you tell the species apart from the numbers alone?\n\n\n⏱ 2:30 · by 5:08. Iris: 150 flowers, 50 of each species (Fisher, 1936); four features per flower. Click: this setosa is one point at petal length 1.4, petal width 0.2; four features make a 4-D space and we draw two axes. Ask the Your call. Click: all 150 (nudged a hair apart: they share only 102 distinct points); setosa sits apart, so yes for setosa. Click: a hidden rule f (the god mapping of DATS 6103) colors every point of the plane, even where no flower was measured; we never see it; the 150 dots are the examples it handed us. Click: our model, a depth-2 tree on petal width (0.8, 1.75), colors the plane too and misses 6 of 150. Click: a test flower, never seen, at (4.6, 1.5): its region says versicolor. Is that right? Only nature knows; we find out by checking flowers like it. That is the next slide.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#machine-learning-in-one-line",
+    "href": "workshop/slides.html#machine-learning-in-one-line",
+    "title": "Reading what a model learned",
+    "section": "Machine learning, in one line",
+    "text": "Machine learning, in one line\n\nMachine learning builds an approximation f̂ of an unknown rule f from examples, and is judged on examples it has never seen.\n\n\nThe 150 flowers are the examples. The test flower is how we judge it. Everything else tonight is about judging well.\n\n\n⏱ 0:45 · by 5:08. Say it once, slowly. Mitchell’s formal version is next.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#what-is-machine-learning",
+    "href": "workshop/slides.html#what-is-machine-learning",
+    "title": "Reading what a model learned",
+    "section": "What is machine learning?",
+    "text": "What is machine learning?\n\nA computer program is said to learn from experience \\(E\\) with respect to some class of tasks \\(T\\) and performance measure \\(P\\), if its performance at tasks in \\(T\\), as measured by \\(P\\), improves with experience \\(E\\).\n— T. Mitchell, Machine Learning (1997)\n\n\nTask \\(T\\): name an iris’s species from four measurements.\nExperience \\(E\\): 150 flowers whose species a botanist recorded.\nPerformance \\(P\\): the share of new flowers named correctly.\nFeatures \\(\\mathbf{x}\\): those four measurements, chosen before any learning.\n\n\n⏱ 1:30 · by 5:10. Read the definition once, then fill T, E, P and the features on four clicks. Choosing P is our job, and most of tonight is about choosing it well. Features are how T and E are written down; choosing them comes before learning and caps what any learner can do (6103: botanists chose iris’s four; for digits, nobody chose, the input is the pixels). The next slide’s check is about features.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-which-features",
+    "href": "workshop/slides.html#your-call-which-features",
+    "title": "Reading what a model learned",
+    "section": "Your call: which features?",
+    "text": "Your call: which features?\nTo tell iris species apart, would you also record the day each flower was picked? No: it says nothing about the species.\n\nBut if one species happened to be picked on Mondays, a model could learn the day instead of the flower.\n\n\nNew task: will a student pass a course? What would you measure?\n\n\n\nUseful: homework scores so far, attendance, hours studied.\nUseless: shoe size, student ID.\nHow would you gather \\(E\\)? Records of past students, and who passed.\n\n\n\n⏱ 2:00 · by 5:12. First the iris question: features come before learning and cap what any learner can do; the Mondays line previews the shortcut problem without naming box C. Then the new task, as an open discussion: take four or five suggestions from the room before the first click, and sort them into useful and useless as they come. Then ask how to gather E: let the room answer before revealing “records of past students”. Useless features: a model given them still answers, with a number that means nothing. If someone proposes the final-exam score, that is leakage (you would not have it in time).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-is-a-thermostat-learning",
+    "href": "workshop/slides.html#your-call-is-a-thermostat-learning",
+    "title": "Reading what a model learned",
+    "section": "Your call: is a thermostat learning?",
+    "text": "Your call: is a thermostat learning?\nA thermostat switches the heat on below 68 °F, every day, for years. No.\n\nA smart thermostat moves its schedule after it sees when you override it. Yes.\n\n\nA program learns only if its performance improves with experience. The first never changes; the second gets better the more you use it.\n\n\n⏱ 1:00 · by 5:13. Two questions, hands up for yes or no before each click. The experience E is the record of overrides; the plain thermostat has none.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#a-model-is-a-black-box",
+    "href": "workshop/slides.html#a-model-is-a-black-box",
+    "title": "Reading what a model learned",
+    "section": "A model is a black box",
+    "text": "A model is a black box\n\n\n\n\n\n\nEvery model tonight is one of these boxes.\n\n\n⏱ 1:15 · by 5:14. Start with the iris, which we just met: four numbers in, a species out. Click: regression, the same box with a number out (log PSA, from the prostate data). Click: unsupervised, no answers given: from shopping baskets the box finds products bought together (the DATS 6103 association example). Click: the line to keep.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#every-input-is-a-point",
+    "href": "workshop/slides.html#every-input-is-a-point",
+    "title": "Reading what a model learned",
+    "section": "Every input is a point",
+    "text": "Every input is a point\n\n\nIris: the 4-D space of slide 5, two axes at a time: all six pairs of the four features.\n\n\nHandwritten digits (MNIST): nobody chose the features; the input is the image itself.\n\nYour call: how many axes does one 28 × 28 image have? 784, one per pixel. We cannot draw it, but a model works there all the same.\n\n\n⏱ 1:15 · by 5:15. Left: the pairplot is the iris feature space seen two axes at a time; slide 5 drew one of these panels (petal length against petal width). Right: for digits the features are the 784 pixel values, so one image is one point in a 784-D space, and the label is one of ten digits. Take guesses on the axes before the click.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#from-a-question-to-a-report",
+    "href": "workshop/slides.html#from-a-question-to-a-report",
+    "title": "Reading what a model learned",
+    "section": "From a question to a report",
+    "text": "From a question to a report\n\n\n\n\n\n\n\n\n\n\n\n\n\n⏱ 2:00 · by 5:17. The whole process, on iris, one card per click; each card is a slide we have seen or a session to come. 1 Ask: the task T. 2 Gather: the experience E, 150 flowers a botanist named. 3 Features: x, four measurements (not the day picked). 4 Split: 120 to fit on, 30 locked away, before anything else. 5 Choose a model: a line or a tree (Session 3 builds both). 6 Train on the 120. 7 Test on the 30. 8 Report the number somebody asked for, P: which one is the next few slides. 9 Watch it in use: the world it learned from changes. Last click, in red, where it goes wrong: leakage at features, memorizing caught at test (box B), imbalance at report (box A, and the next slides). A score on the training rows is not evidence: a lookup table gets every one right.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#reading-a-confusion-matrix",
+    "href": "workshop/slides.html#reading-a-confusion-matrix",
+    "title": "Reading what a model learned",
+    "section": "Reading a confusion matrix",
+    "text": "Reading a confusion matrix\nNow two labels: is a patient sick or healthy?\n\n\n\n\n\n\n⏱ 1:15 · by 5:18. Rows: what was true. Columns: what the model said. Accuracy reads the green diagonal. Click: recall reads along the sick row. Click: precision reads down the “says sick” column.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-the-number-your-model-has-to-beat",
+    "href": "workshop/slides.html#your-call-the-number-your-model-has-to-beat",
+    "title": "Reading what a model learned",
+    "section": "Your call: the number to beat",
+    "text": "Your call: the number to beat\n7 of 100 patients are sick. A model says “healthy” to everyone. How accurate is it, and how many sick patients does it find?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOn an imbalanced problem, accuracy measures the base rate. Report precision and recall, with the base rate beside them.\n\n\n⏱ 1:15 · by 5:20. Why accuracy alone is not enough; the next slides fix it. Let them fill the matrix: each click reveals one cell (TP, FN, FP, TN), then accuracy, then sick found. DATS 6103 practice problem 6 (there with 2%: 98% accurate, zero found).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-precision-or-recall",
+    "href": "workshop/slides.html#your-call-precision-or-recall",
+    "title": "Reading what a model learned",
+    "section": "Your call: precision or recall?",
+    "text": "Your call: precision or recall?\n10 emails went to the spam folder; 8 were spam. 20 spam arrived in all.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLet the costlier mistake pick the metric.\n\n\n⏱ 2:15 · by 5:22. Spam first, from the room: name the rows, then the columns, then fill the cells (clicks 1–6: TP 8, FP 2 from “10 in the spam folder”, FN 12 from “20 in all”, TN unknown and not needed). Clicks 7–8: precision 0.8 down the spam-folder column, recall 0.4 along the spam row: careful, and it misses more than half. Then ask: which mistake hurts more? Click 9 rings an important email lost, so precision. Clicks 10–12: cancer screening, the missed cancer, so recall. The spam vs cancer pair is from the DATS 6103 kNN chapter. Spare example if there is time: a smoke detector (recall; burnt toast is a nuisance, a missed fire is not). If someone asks “why not both?”: a model can be tuned toward one, at the cost of the other.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#explainable-and-interpretable-ai",
+    "href": "workshop/slides.html#explainable-and-interpretable-ai",
+    "title": "Reading what a model learned",
+    "section": "Explainable and interpretable AI",
+    "text": "Explainable and interpretable AI\nThey scored well, then failed elsewhere. Your call: what did each learn?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA number tells you how well, never why: explain the box, or choose one you can read.\n\n\n⏱ 2:00 · by 5:24. The DATS 6103 Explainable AI box, with names. Take a guess from the room for each card before its click: the X-ray’s corner marker (the hospital), the pen ring (the marks), the lamp (the lighting). Each model leaned on an artifact of how the data was collected, not on the subject, and scored well until the artifact was gone. This is slide 8’s Mondays again: a model can learn the day instead of the flower. The last card is ours, from the flow videos of Session 5. If asked how to probe a box: change one input, keep the rest, watch the answer (permutation importance does this for every feature). Click 4 swaps the cards for two panels. Left, explainable = explaining a black box after the fact; in the X-ray study, heatmaps of the pixels behind each answer pointed at the image edges and markers; in the skin study, the same spots photographed with and without pen marks got different answers (a probe). Right, interpretable = a model whose rules you read directly (the slide 5 tree; logistic regression and trees in Session 3). If asked about “trustworthy”: the umbrella, accurate on new data, robust, fair, and explainable or interpretable; the four-box scorecard at the end of this session is part of it. Next: four boxes to judge.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#four-boxes-for-sale",
+    "href": "workshop/slides.html#four-boxes-for-sale",
+    "title": "Reading what a model learned",
+    "section": "Four boxes for sale",
+    "text": "Four boxes for sale\nA vendor sells four black boxes that predict machine failures:\n\nTrained on 2,000 runs from your plant; about 7 in 100 failed.\n\n\n\nBox\nA\nB\nC\nD\n\n\n\n\nAccuracy on those 2,000 runs\n93%\n100%\n93%\n78%\n\n\n\nYour call: which would you buy? Hands up for each.\n\n⏱ 1:15 · by 5:25. A run is one job on a milling machine: its torque, how worn the tool is, and which of two production lines it ran on. The box answers 1 (will fail) or 0. Seven in a hundred, as with the patients on slide 14: ask what box A’s 93% might mean. Count hands and say the count out loud; most pick B.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#four-boxes-three-months-of-runs",
+    "href": "workshop/slides.html#four-boxes-three-months-of-runs",
+    "title": "Reading what a model learned",
+    "section": "Four boxes, three months of runs",
+    "text": "Four boxes, three months of runs\n\nScore: balanced accuracy, the average recall on failures and on normal runs (0.5 = guessing).\n\n\n\nBox\nVendor\nThis month\nNext month\nWhat happened · how to catch it\n\n\n\n\nA\n0.50\n0.50\n0.50\nimbalance: never says fail · check recall\n\n\nB\n0.99\n0.63\n0.56\nmemorizing · test on runs it never saw\n\n\nC\n0.90\n0.87\n0.63\na shortcut: the line · test somewhere new\n\n\nD\n0.76\n0.74\n0.78\nholds up\n\n\n\n\nThe box to buy was D, the one with the worst brochure number.\n\n\nNext, Session 2: open notebook A at smajhi.com/mtech-ml → The evening, then File → Save a copy in Drive.\n\n\n⏱ 2:30 · by 5:28. One column per click, a question before each. Click 1, the vendor’s runs: A is 0.50 despite 93% accuracy, it never says “fail” (slide 14 again). Ask: “Does B stay near perfect on runs it never saw?” Click 2, this month: B falls to 0.63, it memorized. Ask: “The plant moves its old tools from line 2 to both lines. Which boxes keep their score?” Click 3, next month: C falls to 0.63, it had learned the line; D holds. Click 4: the diagnosis and the fix for each. Click 5: buy D, and everyone opens notebook A and saves a copy while Atish sets up. Detail for questions: A misses all 149 failures in the vendor’s runs; swapping the line changes 476 of 1,000 of C’s answers and none of D’s. Notebook A’s Session 1 section has all of this, for home. Then hand over to Atish.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#ten-thousand-machine-runs",
+    "href": "workshop/slides.html#ten-thousand-machine-runs",
+    "title": "Reading what a model learned",
+    "section": "Ten thousand machine runs",
+    "text": "Ten thousand machine runs\n\nEach run: quality air temp process temp speed torque tool wear → failed?\nand five more columns: which kind of failure it was\n\nYour call: before any model, what would you want to know about this table?\n\n\nSize: 10,000 runs, 13 columns\n\n\n\n\nFailure rate: 339 failed, 3.4%\n\n\n\n\nMissing readings: 149 runs (air temp 37, tool wear 112)\n\n\n\nLook before you model: size, failure rate, missing values.\n\n\n→ Notebook A, Session 2: run the first three cells. Predict the failure rate first.\n\n\n⏱ 1:30 + 2:00 in the notebook · by 5:39. The data are the AI4I 2020 predictive-maintenance set (Matzka, UCI): simulated milling runs, built to behave like a real process. Say so if asked. A failure rate of 3.4% means a model that always says “no failure” is right 96.6% of the time; Session 3 picks this up. The missing readings were blanked on purpose for the exercise.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#do-failing-machines-run-at-higher-torque",
+    "href": "workshop/slides.html#do-failing-machines-run-at-higher-torque",
+    "title": "Reading what a model learned",
+    "section": "Do failing machines run at higher torque?",
+    "text": "Do failing machines run at higher torque?\n\n\n\n\n\n\n\n\n\nYour call: higher, lower, or no difference?\n\nHigher: 50 against 40 N·m on average, and a small cluster of failures at very low torque\n\n\nYour turn: same plot for tool wear\n\n\n\nWorn tools fail: past 200 min, 15% fail, against 2.4%.\n\n\n→ Notebook A: the torque histogram, then the Your turn cell (change torque_Nm to tool_wear_min).\n\n\n⏱ 1:30 + 3:00 in the notebook · by 5:43:30. density=True puts 9,661 and 339 runs on one scale. Ask for the prediction before click 1. Point at the low-torque cluster: it comes back on the next slide. Click 3 swaps in the tool-wear plot after the room has made it. If time is short, show the tool-wear plot yourself and skip the Your turn.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#where-do-the-failures-sit",
+    "href": "workshop/slides.html#where-do-the-failures-sit",
+    "title": "Reading what a model learned",
+    "section": "Where do the failures sit?",
+    "text": "Where do the failures sit?\n\n\n\n\n\n\n\n\n\n\nYour call: speed against torque, failures in red. Where are they?\n\nAt both ends: slow with high torque, and fast with low torque\n\n\nPower = torque × speed. Every run below 3.5 kW (31) or above 9 kW (64) failed\n\n\n\n\nFailures at both ends: too little power and too much. Keep this picture for Session 3.\n\n\n⏱ 2:30 + 1:00 in the notebook · by 5:47. The two curves are lines of constant power; in this simulated data the power-failure rule is exactly those two thresholds, which is why every run outside them failed. Link forward without stealing Sush’s slide: a single weight says “more” or “less”, never “both ends”; a tree can ask two questions. That is the comparison in Session 3.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#the-answer-key-columns",
+    "href": "workshop/slides.html#the-answer-key-columns",
+    "title": "Reading what a model learned",
+    "section": "The answer-key columns",
+    "text": "The answer-key columns\n\nThe last five columns: tool wear heat dissipation power overstrain random failure\n\nYour call: what do they add up to?\n\n\n\n\n\n\n\nno failure\nfailure\n\n\n\n\nno mode\n9,643\n9\n\n\na mode\n18\n330\n\n\n\n\n\n\nThey agree on 9,973 of 10,000 runs. A model given them would score close to perfectly and learn nothing about machines.\n\n\nThis is leakage. Ask of every column: would I know this value at the moment I have to make the prediction?\n\n\n\nA model with these columns reads the answer off the sheet.\n\n\n→ Notebook A: The answer-key columns. Run the crosstab.\n\n\n⏱ 3:00 + 1:30 in the notebook · by 5:51:30. The core of the session; do not cut it. Plant example: a column filled in by the repair crew after the breakdown, or a maintenance code entered once the part has been inspected. Leakage is the most common way a model looks brilliant in a report and useless in the plant. The 27 disagreements are runs where the simulation flagged a mode without a failure, or the reverse.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#features-from-physics",
+    "href": "workshop/slides.html#features-from-physics",
+    "title": "Reading what a model learned",
+    "section": "Features from physics",
+    "text": "Features from physics\n\n\nDrop the five mode columns and the product ID\nDrop the 149 runs with a missing reading: 9,851 runs left, still 3.4% failed\n\n\n\n\nAdd what an engineer would compute: temperature gap = process − air, power = torque × speed\n\n\n\nInputs for Session 3: air temp process temp speed torque tool wear quality temp gap power → failed?\n\n\nTonight’s features are built from physics; after the break, Sessions 5 and 6 build them from shape.\n\n\n→ Notebook A: last cell of Session 2. Then over to Sush for Session 3.\n\n\n⏱ 1:30 + 2:00 in the notebook · by 5:55. Hand over to Sushovan. The power column turns the “both ends” picture into a single input that a tree can split twice.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#the-machines-and-a-locked-test-set",
+    "href": "workshop/slides.html#the-machines-and-a-locked-test-set",
+    "title": "Reading what a model learned",
+    "section": "The machines, and a locked test set",
+    "text": "The machines, and a locked test set\n\nEach run: air temp process temp speed torque tool wear quality temp gap power → failed?\n\n\nYour call: why lock away the 2,463 runs before choosing or fitting anything?\n\nAnything a model has seen, it can memorize (box B: 0.99 on its own runs). Lock the test set first, and open it once.\n\n\n⏱ 1:00 · by 5:56. The machines (AI4I 2020, simulated milling runs), with the answer-key columns gone; temp gap (process minus air temperature) and power (torque times speed) are computed in the notebook. A quarter is locked away first; stratify keeps 3.4% failures on both sides (the amber line); random_state=1210 makes the split identical on every laptop, so the room’s numbers match the slides exactly. This is the pipeline’s “Split” card from Session 1.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-a-label-or-a-probability",
+    "href": "workshop/slides.html#your-call-a-label-or-a-probability",
+    "title": "Reading what a model learned",
+    "section": "Your call: a label or a probability?",
+    "text": "Your call: a label or a probability?\n\n\n\n\n\nYour call: which answer would you rather get from the box?\n\n\nThe probability: you choose the threshold, and you can rank runs by risk.\nA forecast of 70% rain gives the chance; you decide on the umbrella.\n\n\nMost models output a probability; you choose the threshold.\n\n\n⏱ 1:00 · by 5:57. In Session 1 the boxes gave labels, 1 or 0. Most real models give a probability first: logistic regression, trees (the share of failures in a leaf), neural networks. A label throws away how sure the model is. With the probability you choose the threshold (spam vs cancer in Session 1: let the costlier mistake pick), and you can sort a shift’s runs by risk and inspect the top ten. Next: how one model makes that probability.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#model-1-logistic-regression",
+    "href": "workshop/slides.html#model-1-logistic-regression",
+    "title": "Reading what a model learned",
+    "section": "Model 1 · Logistic regression",
+    "text": "Model 1 · Logistic regression\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nYour call: is this sum a probability? No, it runs from \\(-\\infty\\) to \\(\\infty\\).\n\n\nA regression line, squashed into a probability, then a threshold.\n\n\n⏱ 2:00 · by 5:59. The DATS 6103 binary logistic regression: how one model makes the probability of the last slide. Click 1: the model’s form: multiply each input by a weight and add, a linear regression (the inputs are first put on one scale, so the weights compare). The weights are not chosen yet, and everything it will learn is these five numbers, however many runs it sees (6103: a parametric model). Your call: a line’s output can be −3 or 12, any number, so it cannot be a probability. Click: the sigmoid squashes any number into 0 to 1. Click: a threshold, 0.5 by default, makes the label. Last click: with the weights the notebook learns, this run scores 1.50, so 0.82, so “will fail”; it did. Next slide: how weights are chosen, by hand.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#fit-the-s-curve-yourself",
+    "href": "workshop/slides.html#fit-the-s-curve-yourself",
+    "title": "Reading what a model learned",
+    "section": "Fit the S-curve yourself",
+    "text": "Fit the S-curve yourself\nOne input, torque. Move \\(w_0\\), \\(w_1\\) until the curve follows the runs: lower loss is better.\n\nLoss = how surprised the curve is, averaged over the runs. Each run pays \\(-\\log p\\), where \\(p\\) is the probability the curve gave to what really happened: a failure called at 0.9 costs 0.1; called at 0.01, it costs 4.6.\n\n\nfitRuns = FileAttachment(\"../data/machines-train-torque.csv\").csv({typed: true})\nviewof fitW0 = Inputs.range([-15, 0], {value: -4, step: 0.05, label: tex`w_0`, width: 360})\nviewof fitW1 = Inputs.range([0, 0.25], {value: 0.03, step: 0.001, label: tex`w_1`, width: 360})\nviewof fitBest = Inputs.toggle({label: \"best fit\"})\nfitLoss = (w0, w1) =&gt; {\n  let s = 0;\n  for (const r of fitRuns) {\n    const p = 1 / (1 + Math.exp(-(w0 + w1 * r.torque)));\n    s -= r.failed ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12));\n  }\n  return s / fitRuns.length;\n}\n{\n  const jit = i =&gt; (((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1;\n  const ok = fitRuns.filter(d =&gt; !d.failed), bad = fitRuns.filter(d =&gt; d.failed);\n  const xs = d3.range(0, 80.01, 0.5);\n  const marks = [\n    Plot.dot(ok, {x: \"torque\", y: (d, i) =&gt; 0.07 * jit(i), r: 1.4, fill: \"#8a8f98\", fillOpacity: 0.3}),\n    Plot.dot(bad, {x: \"torque\", y: (d, i) =&gt; 1 - 0.07 * jit(i + 3), r: 3, fill: \"#c0392b\"}),\n    Plot.line(xs, {x: d =&gt; d, y: d =&gt; 1 / (1 + Math.exp(-(fitW0 + fitW1 * d))), stroke: \"#1c2a3a\", strokeWidth: 3.5})\n  ];\n  if (fitBest) marks.push(Plot.line(xs, {x: d =&gt; d, y: d =&gt; 1 / (1 + Math.exp(-(-8.275 + 0.1102 * d))), stroke: \"#d08b1c\", strokeWidth: 3, strokeDasharray: \"8 5\"}));\n  const plot = Plot.plot({width: 600, height: 260, marginLeft: 46, marginBottom: 40, style: {fontSize: \"15px\"},\n    x: {domain: [0, 80], label: \"torque (N·m) →\"}, y: {domain: [-0.1, 1.1], ticks: [0, 0.5, 1], label: \"↑ p(failure)\"}, marks});\n  const L = fitLoss(fitW0, fitW1);\n  return html`&lt;div style=\"display: flex; gap: 2em; align-items: center; justify-content: center\"&gt;\n  ${plot}\n  &lt;div style=\"font-size: 1.15em; line-height: 1.6\"&gt;\n    &lt;div style=\"color: #1c2a3a\"&gt;&lt;b&gt;your loss&lt;/b&gt; &lt;span style=\"font-size: 1.6em; font-weight: bold\"&gt;${L.toFixed(3)}&lt;/span&gt;&lt;/div&gt;\n    ${fitBest ? html`&lt;div style=\"color: #d08b1c\"&gt;&lt;b&gt;best fit&lt;/b&gt; 0.131&lt;br&gt;w₀ = −8.28, w₁ = 0.110&lt;/div&gt;` : \"\"}\n  &lt;/div&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTraining is choosing the weights with the lowest loss; the computer just searches faster.\n\n\n⏱ 2:00 · by 6:01. The DATS 6103 SAT-admission demo, on the machines: one input, torque, on the 7,388 training runs. Red dots, top: runs that failed; gray, bottom: ok runs. Start bad (the curve rises far too early); let a volunteer move the sliders, watching the loss (mean cross-entropy, the loss of the 6103 chapter; the line on the slide says it in words: confident and right costs little, confident and wrong costs a lot). Toggle the best fit: w₀ = −8.28, w₁ = 0.110 per N·m, loss 0.131. Point at the far left: the few low-torque runs that failed (power failures at high speed). No S-curve on torque alone can catch both ends; the tree, later, can.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#your-call-read-the-learned-weights",
+    "href": "workshop/slides.html#your-call-read-the-learned-weights",
+    "title": "Reading what a model learned",
+    "section": "Your call: read the learned weights",
+    "text": "Your call: read the learned weights\n\n\nYour call: bigger temperature gap: more risk or less?\n\n\nYour call: slow runs overheat, yet speed’s bar points right. How?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA weight says more or less, never both ends.\n\n\n→ Notebook A: Split first, Model 1, up to class_weight. Predict: how many of the 84 failures caught?\n\n\n⏱ 2:00 + 5:00 in the notebook · by 6:08. These are the weights the notebook’s model learned from the 7,388 training runs, all four inputs at once: the computer’s version of the last slide’s search. Ask before the first click. Answer: less; the bar points left. A small gap is one condition of heat failures (with slow speed), one of five failure types. Then torque and speed, both right (together they are power), and tool wear, right; with the last, w₀, the fifth number. The bars are per one standard deviation of each input (torque: about 10 N·m), which is why torque is 2.81 here and 0.110 per N·m on the fitting slide. Then the second call: heat failures need speed below 1,380 rpm, so slow is risky; power failures come at high speed with low torque, so fast is risky too. One weight can only tilt one way; it picked “faster is riskier”. The tree, later, asks about speed first and splits both ends. Then the notebook: split, fit, the first confusion matrix (13 of 84), the never-fails comparison (both 0.966).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#turn-the-dial-the-threshold",
+    "href": "workshop/slides.html#turn-the-dial-the-threshold",
+    "title": "Reading what a model learned",
+    "section": "Turn the dial: the threshold",
+    "text": "Turn the dial: the threshold\n2,463 test runs, 84 failures. The threshold decides which runs the model flags.\n\nmachScores = FileAttachment(\"../data/machines-test-scores.csv\").csv({typed: true})\nviewof machThr = Inputs.range([0.02, 0.6], {value: 0.5, step: 0.01, label: \"threshold\", width: 420})\nmachCut = Math.log(machThr / (1 - machThr))\nmachCM = {\n  let tp = 0, fp = 0, fn = 0, tn = 0;\n  for (const r of machScores) {\n    const flag = r.prob &gt;= machThr;\n    if (flag && r.failed) tp++; else if (flag) fp++; else if (r.failed) fn++; else tn++;\n  }\n  return {tp, fp, fn, tn, n: tp + fp + fn + tn};\n}\nmachJit = i =&gt; (((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1\n{\n  const ok = machScores.filter(d =&gt; !d.failed), bad = machScores.filter(d =&gt; d.failed);\n  const plot = Plot.plot({\n    width: 560, height: 270, marginLeft: 50, marginBottom: 44, style: {fontSize: \"18px\"},\n    x: {domain: [-9.5, 3], label: \"score (the line) →\"},\n    y: {domain: [-0.1, 1.1], ticks: [0, 0.5, 1], label: \"↑ p(failure)\"},\n    marks: [\n      Plot.rect([{}], {x1: machCut, x2: 3, y1: -0.1, y2: 1.1, fill: \"#c0392b\", fillOpacity: 0.08}),\n      Plot.dot(ok, {x: \"score\", y: (d, i) =&gt; 0.07 * machJit(i), r: 1.5, fill: \"#8a8f98\", fillOpacity: 0.35}),\n      Plot.dot(bad, {x: \"score\", y: (d, i) =&gt; 1 - 0.07 * machJit(i + 7), r: 3.2, fill: \"#c0392b\"}),\n      Plot.line(d3.range(-9.5, 3.01, 0.1), {x: d =&gt; d, y: d =&gt; 1 / (1 + Math.exp(-d)), stroke: \"#1c2a3a\", strokeWidth: 3}),\n      Plot.ruleY([machThr], {stroke: \"#d08b1c\", strokeWidth: 2, strokeDasharray: \"6 4\"}),\n      Plot.ruleX([machCut], {stroke: \"#d08b1c\", strokeWidth: 2})\n    ]\n  });\n  const c = machCM, acc = (c.tp + c.tn) / c.n, rec = c.tp / (c.tp + c.fn), pre = c.tp + c.fp ? c.tp / (c.tp + c.fp) : NaN;\n  const bar = (name, v, col, mark, dig = 2) =&gt; html`&lt;div style=\"display: flex; align-items: center; gap: 0.4em\"&gt;\n    &lt;span style=\"width: 5.5em; text-align: right; color: ${col}; font-weight: bold\"&gt;${name}&lt;/span&gt;\n    &lt;span style=\"position: relative; display: inline-block; width: 180px; height: 0.8em\"&gt;\n      &lt;span style=\"position: absolute; left: 0; top: 0; height: 100%; width: ${isFinite(v) ? Math.round(180 * v) : 0}px; background: ${col}; border-radius: 3px\"&gt;&lt;/span&gt;\n      ${mark ? html`&lt;span title=\"never predicting a failure\" style=\"position: absolute; left: ${Math.round(180 * mark) - 1}px; top: -0.25em; width: 3px; height: 1.3em; background: #8a8f98\"&gt;&lt;/span&gt;` : \"\"}\n    &lt;/span&gt;\n    &lt;b style=\"color: ${col}\"&gt;${isFinite(v) ? v.toFixed(dig) : \"—\"}&lt;/b&gt;&lt;/div&gt;`;\n  return html`&lt;div style=\"display: flex; gap: 1.5em; align-items: center; justify-content: center\"&gt;\n  ${plot}\n  &lt;div style=\"font-size: 1.0em; line-height: 1.5\"&gt;\n    &lt;table class=\"cmtable\" style=\"text-align: center; margin-bottom: 0.3em; font-size: 0.8em\"&gt;\n      &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;says fail&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;says ok&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;&lt;b&gt;failed&lt;/b&gt;&lt;/td&gt;&lt;td style=\"background: #e6f2ea\"&gt;${c.tp}&lt;/td&gt;&lt;td style=\"background: #f8e3e3\"&gt;${c.fn}&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;&lt;b&gt;ok&lt;/b&gt;&lt;/td&gt;&lt;td style=\"background: #f8e3e3\"&gt;${c.fp}&lt;/td&gt;&lt;td style=\"background: #e6f2ea\"&gt;${c.tn}&lt;/td&gt;&lt;/tr&gt;\n    &lt;/table&gt;\n    ${bar(\"accuracy\", acc, \"#1c2a3a\", 0.966, 3)}\n    ${bar(\"recall\", rec, \"#3a6ea5\")}\n    ${bar(\"precision\", pre, \"#d08b1c\")}\n  &lt;/div&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nYour turn: at 0.5, how many failures does it catch? Now drag the threshold down to 0.2.\n\nRecall 0.15 → 0.49, accuracy 0.966 → 0.960: accuracy cannot see the difference.\n\n\n⏱ 2:30 · by 6:10. Live, on the notebook’s model and test set. Red dots, top: the 84 runs that failed; gray, bottom: the ok runs; the curve is the S-curve; the shaded side of the orange line is what the model flags. The gray mark on the accuracy bar is the model that never predicts a failure (0.966): say so. At 0.5 it catches 13 of 84 (recall 0.15, precision 0.52) with accuracy 0.966, on the gray tick: the same as never predicting a failure. At 0.2: 41 caught (recall 0.49), 56 false alarms (precision 0.42), accuracy 0.960. At 0.05: 58 caught (0.69), 318 false alarms (0.15), accuracy 0.860. Recall up, precision down: the spam-vs-cancer trade from Session 1. Where to stop is the next slide’s question.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#tell-the-model-what-a-miss-costs",
+    "href": "workshop/slides.html#tell-the-model-what-a-miss-costs",
+    "title": "Reading what a model learned",
+    "section": "Tell the model what a miss costs",
+    "text": "Tell the model what a miss costs\n\n\n\n\nYour call: which of these numbers would the plant manager want?\n\nWhich number matters is an engineering question.\n\n\n→ Notebook A: the class_weight cell, then Model 2. Read the tree aloud with your neighbor.\n\n\n⏱ 1:30 + 3:00 in the notebook · by 6:15. Instead of moving the dial by hand, tell the model in training that failures are rare and costly: class_weight=“balanced” makes all failures together weigh as much as all ok runs, so one failure counts about 28 times. Click: the same model refit; it catches 68 of 84 (recall 0.81, up from 0.15), with 436 false alarms (precision 0.13, down from 0.52); accuracy falls to 0.816. Slide 15 of Session 1: let the costlier mistake pick.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#model-2-a-decision-tree",
+    "href": "workshop/slides.html#model-2-a-decision-tree",
+    "title": "Reading what a model learned",
+    "section": "Model 2 · A decision tree",
+    "text": "Model 2 · A decision tree\nThe notebook’s depth-3 tree. Your call: read one path aloud. Is it physics?\n\n\n\n\n\nThe tree found the physics, close to the rules that made this data.\n\n\n→ Notebook A: One question: a stump, then the tree with no depth limit.\n\n\n⏱ 2:00 + 2:00 in the notebook · by 6:19. A flowchart of questions, as in the DATS 6103 course-choice tree; leaves with the same answer are merged here (the notebook’s plot shows both). Take one path from the room first. Click: the rules that generated this data set (heat: gap below 8.6 K with speed below 1,380 rpm; power: below 3,500 W or above 9,000 W; tool wear: 200 to 240 min). The slow, high-power leaf is close to overstrain (wear times torque too high). Accuracy 0.895, balanced accuracy 0.883 on the test runs. If asked, the DATS 6103 contrast: logistic regression is parametric (five numbers, however many runs); a tree is non-parametric (its questions are not fixed in advance; capped here at depth 3, uncapped on the next slide).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#too-shallow-too-deep",
+    "href": "workshop/slides.html#too-shallow-too-deep",
+    "title": "Reading what a model learned",
+    "section": "Too shallow, too deep",
+    "text": "Too shallow, too deep\nA tree on speed and torque; each red box is a leaf that says “fail”. Your turn: step the depth from 1 to ∞ (no limit). Where is the test score best?\n\ntreeData = FileAttachment(\"../data/tree-depths.json\").json()\ntreeLab = t =&gt; t.depth === \"no limit\" ? \"∞\" : String(t.depth)\nviewof treeDepth = Inputs.radio(treeData.trees.map(treeLab), {value: \"1\", label: \"depth\"})\nviewof treeShow = Inputs.radio([\"training runs\", \"test runs\"], {value: \"training runs\", label: \"show\"})\ntreeSel = treeData.trees.find(t =&gt; treeLab(t) === treeDepth)\ntreeRects = {\n  const [s0, s1, ns] = treeData.speed, [t0, t1, nt] = treeData.torque;\n  const dx = (s1 - s0) / (ns - 1), dy = (t1 - t0) / (nt - 1), out = [];\n  for (let j = 0; j &lt; nt; j++) {\n    let i = 0;\n    while (i &lt; ns) {\n      const v = treeSel.grid[j * ns + i];\n      let k = i;\n      while (k &lt; ns && treeSel.grid[j * ns + k] === v) k++;\n      if (v === \"1\") out.push({x1: s0 + (i - 0.5) * dx, x2: s0 + (k - 0.5) * dx, y1: t0 + (j - 0.5) * dy, y2: t0 + (j + 0.5) * dy});\n      i = k;\n    }\n  }\n  return out;\n}\n{\n  const pts = treeShow === \"training runs\" ? treeData.train : treeData.test;\n  const plot = Plot.plot({\n    width: 560, height: 275, marginLeft: 46, marginBottom: 40, style: {fontSize: \"15px\"},\n    x: {domain: [1150, 2900], label: \"speed (rpm) →\"}, y: {domain: [0, 80], label: \"↑ torque (N·m)\"},\n    marks: [\n      Plot.rect(treeRects, {x1: \"x1\", x2: \"x2\", y1: \"y1\", y2: \"y2\", fill: \"#c0392b\", fillOpacity: 0.2}),\n      Plot.dot(pts.filter(p =&gt; !p[2]), {x: p =&gt; p[0], y: p =&gt; p[1], r: 1.3, fill: \"#8a8f98\", fillOpacity: 0.3}),\n      Plot.dot(pts.filter(p =&gt; p[2]), {x: p =&gt; p[0], y: p =&gt; p[1], r: 3, fill: \"#c0392b\"})\n    ]\n  });\n  const curve = Plot.plot({\n    width: 330, height: 175, marginLeft: 40, marginBottom: 34, style: {fontSize: \"13px\"},\n    x: {label: \"depth →\", type: \"point\", domain: treeData.trees.map(treeLab)}, y: {domain: [0.5, 1], label: \"↑ balanced accuracy\"},\n    marks: [\n      Plot.line(treeData.trees, {x: treeLab, y: \"train\", stroke: \"#1c2a3a\", strokeWidth: 2.5}),\n      Plot.line(treeData.trees, {x: treeLab, y: \"test\", stroke: \"#c0392b\", strokeWidth: 2.5}),\n      Plot.dot([treeSel], {x: treeLab, y: \"train\", r: 6, fill: \"#1c2a3a\"}),\n      Plot.dot([treeSel], {x: treeLab, y: \"test\", r: 6, fill: \"#c0392b\"})\n    ]\n  });\n  return html`&lt;div style=\"display: flex; gap: 1.5em; align-items: center; justify-content: center\"&gt;\n  ${plot}\n  &lt;div style=\"font-size: 1.0em; line-height: 1.45\"&gt;\n    ${curve}\n    &lt;div&gt;&lt;b&gt;${treeSel.leaves}&lt;/b&gt; leaves&lt;/div&gt;\n    &lt;div style=\"color: #1c2a3a\"&gt;&lt;b&gt;training&lt;/b&gt; ${treeSel.train.toFixed(3)}&lt;/div&gt;\n    &lt;div style=\"color: #c0392b\"&gt;&lt;b&gt;test&lt;/b&gt; ${treeSel.test.toFixed(3)}&lt;/div&gt;\n  &lt;/div&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPerfect on training, worse on test: it memorized, like box B. Depth 1, a stump, comes back in Session 6.\n\n\n⏱ 2:30 · by 6:22. Live: each depth is a real tree, fit on the training runs. Depth 1 is one question (speed ≤ 1,386.5): training 0.764, test 0.781. The test score is best at depth 2 (0.808) and falls from there; with no limit the tree has 451 leaves, 0.999 on training and 0.624 on test. Switch “show” to the test runs at “no limit”: the little red boxes were drawn around single training failures and catch nothing new. (The notebook’s no-limit tree uses all features: 1.000 and 0.847, the same story.) Say it: the stump returns in Session 6.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#what-each-model-is-good-for",
+    "href": "workshop/slides.html#what-each-model-is-good-for",
+    "title": "Reading what a model learned",
+    "section": "What each model is good for",
+    "text": "What each model is good for\n\n\n\n\nLogistic regression\nDecision tree\n\n\n\n\nIt learns\nfive fixed numbers: parametric\nas many questions as the data allows: non-parametric\n\n\nIt captures\n\"more of X, more risk\"\nthresholds, both ends\n\n\nIt goes wrong when\nrisk runs both ways (speed)\nit grows too deep\n\n\n\n\nBoth can be read: read a model before you trust its number.\n\n\n⏱ 1:00 · by 6:22. One row per click; the speed example is the tree’s first question against the logistic regression’s single positive weight. Then pizza; back at 6:50.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#liquid-loading-in-gas-wells",
+    "href": "workshop/slides.html#liquid-loading-in-gas-wells",
+    "title": "Reading what a model learned",
+    "section": "Liquid loading in gas wells",
+    "text": "Liquid loading in gas wells\n\n\n\n\n→ Notebook C (Workshop page): open it now, choose Runtime → Run all. It runs while we talk.\n\n\n\nGas wells also produce water. The gas must lift it to the surface.\n\n\nAs the well depletes, the gas slows, liquid builds up, and the well dies early.\n\n\nYour call: what tells you loading is about to start: a critical gas velocity, or a change of flow regime?\n\n\n\nWhere the flow changes regime is a question with money on it.\n\n\n⏱ 2:00 · by 7:12. Start: ask everyone to open Notebook C and choose Runtime → Run all; it downloads the video and runs while you talk. Malin (2019), Fig. 1, with the two curve labels added: a hypothetical well with and without liquid loading; with loading it stops within two years and leaves gas in the ground. Turner’s critical-velocity rule is the industry standard but does not hold across tubing sizes. Malin’s thesis asked whether loading starts when the flow changes from annular to churn. That is why we care where the regimes change.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#montana-tech-vertical-flow-loop",
+    "href": "workshop/slides.html#montana-tech-vertical-flow-loop",
+    "title": "Reading what a model learned",
+    "section": "Montana Tech Vertical Flow Loop",
+    "text": "Montana Tech Vertical Flow Loop\n\n\n\n\nFour stories (47 ft); we use the 2-in. tube\nWater fixed; air from 86 down to 14 SCFM: 37 trials\nVideo at 240 frames/s, at three stations\n\n\n\n\n\nMiddle station, 62 SCFM air; slowed 8×\n\n\n\n⏱ 2:00 · by 7:14. The loop is in the Natural Resources Building, basement to third floor; videos recorded by Matt Malin in August 2019. Click 2: let the clip run while you talk. At 62 SCFM this trial is just above the one division our method finds in every analysis: late churn, heading toward annular. Full video (Montana Tech sign-in): https://montanatech-my.sharepoint.com/personal/drathgeber_mtech_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fdrathgeber%5Fmtech%5Fedu%2FDocuments%2FMTVL%20Videos%2Fthesis%20vids%2F2inch%2Fmiddle%2Ftrial%2013%2C%202%20inch%2C%20mid%2C%2062%20air%2C%204%20wat%2Emp4",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#flow-regimes",
+    "href": "workshop/slides.html#flow-regimes",
+    "title": "Reading what a model learned",
+    "section": "Flow regimes",
+    "text": "Flow regimes\n\n\n\n\n\nAfter Orkiszewski (1967), via Malin (2019), Fig. 3\n\nMore gas at a fixed water rate: bubble → slug → churn → annular.\n\n\nChurn sits between slug and annular, and nobody agrees exactly where it starts and ends.\n\n\n⏱ 1:00 · by 7:15. Orkiszewski (1967), from Malin (2019), Fig. 3; the four panels re-spaced and relabeled. Slug: Taylor bubbles nearly filling the pipe, separated by liquid slugs. Annular: a gas core with a liquid film on the wall. Churn: the film falls and rises and bridges the pipe now and then (the older literature calls it the annular–slug transition). There is still no agreed definition of churn for upward flow.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#the-wu-et-al.-flow-regime-map",
+    "href": "workshop/slides.html#the-wu-et-al.-flow-regime-map",
+    "title": "Reading what a model learned",
+    "section": "The Wu et al. flow-regime map",
+    "text": "The Wu et al. flow-regime map\n\n\n\nWu et al. (2017), 2-in. tubing (Malin 2019, Fig. 7)\n\n\n\nOur trials, three stations (Malin 2019, Fig. 24)\n\n\nCriteria for our pipe: slug → churn 4.16 or 5.20; churn → annular 12.87 or 13.23 m/s\n\n\n\nOur sweep crosses both disputed boundaries.\n\n\n⏱ 1:30 · by 7:16:30. The map is drawn in the plane of gas and liquid superficial velocity; each line is a transition model. Wu et al. recommend Barnea for slug to churn and Mishima and Ishii for churn to annular. Click 1: zoom on our trials. Say aloud: the three rows are the same trials at three camera positions, spread apart so the dots do not overlap; the water rate is the same for all. Malin’s figure uses his velocity convention; the revised paper computes the gas velocity in situ (0.70 to 0.91 of his), so the numbers on the slide, from Table 1 of the paper, differ a little from the figure’s axis.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#our-plan",
+    "href": "workshop/slides.html#our-plan",
+    "title": "Reading what a model learned",
+    "section": "Our plan",
+    "text": "Our plan\n\n\nCan the video alone, with no labels, show where the flow changes?\n\nEach video → a summary of its shape\nCompare the 37 summaries in two ways, and learn how to weight them\nGroup the trials along gas velocity\nCompare with the criteria; try to break it\n\n\n\nNine of the 37 gas rates, 2.96 to 13.94 m/s\n\n\nGas velocity is never shown to the method; it only orders the trials afterwards.\n\n\n⏱ 1:30 · by 7:18. Your call, before step 1: where in these nine frames does slug end and churn begin? The room usually disagrees, which is the point.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#counting-shape",
+    "href": "workshop/slides.html#counting-shape",
+    "title": "Reading what a model learned",
+    "section": "Counting shape",
+    "text": "Counting shape\n\n\n\n\n\nEach frame becomes black and white\nCount the pieces: χ = dark regions − bright regions\nThicken the pieces and count again, across scales\n\n\n\n\n\n\nTwo real frames: same dark area, same interface length; χ = 80 vs −49\n\n\n\n\nOne video becomes one surface of counts: time × scale.\n\n\n⏱ 1:00 · by 7:19. Fig. 1 of the paper (idealized) and Fig. 11 (two real frames). The simpler measures cannot tell those two frames apart; the count of pieces can. Optional reading 5 on the course site explains the Euler characteristic from scratch.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#from-a-frame-to-counts",
+    "href": "workshop/slides.html#from-a-frame-to-counts",
+    "title": "Reading what a model learned",
+    "section": "From a frame to counts",
+    "text": "From a frame to counts\n\n\nDark means darker than 0.9 × this video’s own median gray; then thicken and count again, scale by scale.\n\n\n⏱ 1:00 · by 7:20. Trial 30, middle station, 28 SCFM (5.75 m/s), the video in Notebook C. Step 1, one frame; the red lines are the crop. Step 2, gray and cropped to the tube. Step 3, dark = gray at most 0.9 × the median gray of this video (0.538 here); the marks drawn on the tube count as dark too, which is fine as long as every video is treated the same way. Step 4, thicken and count: χ = 101, −11, −28, −8 at scales 0, 1, 4, 8: many small pieces join into a network, then close up.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#one-video-one-surface",
+    "href": "workshop/slides.html#one-video-one-surface",
+    "title": "Reading what a model learned",
+    "section": "One video, one surface",
+    "text": "One video, one surface\n\n\n\n\n\n\nOne column of counts per frame: 602 frames × 30 scales (first 4 s shown).\n\n\nOne video, one surface; the method compares 37 of them.\n\n\n→ Notebook C, sections 4–6: your threshold, your χ for frame 900, your surface.\n\n\n⏱ 0:30 + 1:30 in Notebook C · by 7:22. Left: each scale centered and scaled, for display only; vertical stripes are moments when something shows up at every scale at once. Right: the raw counts, scales 1 to 20 (scale 0 runs to 173 and would flatten the rest): a deep trough at small scales rising to zero as the scale grows. In Colab: section 4 prints the threshold, section 5 shows the thickening panels, section 6 builds the whole surface in a few seconds. If Colab is slow in the room, show it on your own screen.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#two-kinds-of-similarity-weighted-by-the-data",
+    "href": "workshop/slides.html#two-kinds-of-similarity-weighted-by-the-data",
+    "title": "Reading what a model learned",
+    "section": "Two kinds of similarity, weighted by the data",
+    "text": "Two kinds of similarity, weighted by the data\n\n\n\n\n\nCombined kernel, trial by trial; shaded: the cuts\n\n\n\n\nAlignment (timing): do the two videos go through the same events in the same order?\n\n\n\n\nAmplitude (texture): same typical level and spread of χ at each scale?\n\n\n\n\nEach becomes a kernel: a 37 × 37 table of how alike two trials are\nsimilarity = exp(−distance² / σ²), σ = the typical distance\n\n\n\n\nMultiple kernel learning picks the weights and the groups together, with no labels\n\n\n\n\nThe data chose 87% texture, 13% timing, as you would expect for chaotic churn; each alone gives the same cuts.\n\n\n⏱ 1:30 · by 7:23:30. Section 3 of the paper. Each distance becomes a Gaussian kernel (bandwidth by the median heuristic), centered and divided by its trace so the two are comparable. The algorithm alternates: with the weights fixed, group the trials (spectral clustering, i.e. kernel k-means); with the groups fixed, give more weight to the kernel that keeps the groups tighter. An entropy term (λ = 0.1) keeps both kernels in play; the cuts are the same for every λ from 0.01 to 1. Gas velocity is never one of the kernels; it only orders the trials so the groups can be cut into contiguous ranges. Fig. 7, stations averaged: the first principal component of the combined kernel falls through slug, sits low through churn and jumps near 11 m/s. If a mathematician asks about positive semidefiniteness: the Gaussian of a non-Euclidean distance (the alignment distance minimizes over shifts) need not be PSD (Schoenberg); the paper double-centers each kernel and projects it onto the PSD cone by setting negative eigenvalues to zero (Section 3.1, Eqs. 9–10), and a nonnegative combination of PSD kernels stays PSD. Honest note: the unconstrained groups are not contiguous (the label changes 13 times along the axis); contiguity is imposed, so it is not a finding.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#intermittency-declines-steadily-through-churn",
+    "href": "workshop/slides.html#intermittency-declines-steadily-through-churn",
+    "title": "Reading what a model learned",
+    "section": "Intermittency declines steadily through churn",
+    "text": "Intermittency declines steadily through churn\n\n\n\n\n\nTrials close in gas velocity have similar surfaces (rank correlation 0.61, p ≤ 0.001)\n\n\nHow much the image flickers falls steadily through churn, at every station\n\n\nFrames where a dark structure fills the tube stop between 11.3 and 13.0 m/s\n\n\n\n…and one division, near 11.16 m/s, appears in every analysis.\n\n\n→ Notebook C, section 7: the five videos nearest to trial 30, and the rank correlation for your station (0.56).\n\n\n⏱ 1:00 + 1:30 in Notebook C · by 7:26. Fig. 8. The physical reading: intermittency declines continuously through the churn region; no gas velocity marks an abrupt change. The robust division sits a little below the published churn to annular criteria (12.87, 13.23).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#the-model-found-the-lighting",
+    "href": "workshop/slides.html#the-model-found-the-lighting",
+    "title": "Reading what a model learned",
+    "section": "The model found the lighting",
+    "text": "The model found the lighting\n\n\n\n\nEarlier versions: divisions at 4.33 and 7.51 m/s\n\nThen we checked: some videos were brighter than others\n\n\nTube brightness alone gives exactly those cuts\nSo does the wall beside it\n\n\n\nWe withdrew both divisions. The model had learned the camera.\n\n\n⏱ 2:00 · by 7:28. Fig. 5. Session 1’s warning in real life: a model can look right for the wrong reason. A fixed black-and-white threshold let the phone’s automatic exposure leak into the data. The fix: set the threshold relative to each video; the cuts near 4.33 and 7.51 then disappear.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#checking-it-honestly",
+    "href": "workshop/slides.html#checking-it-honestly",
+    "title": "Reading what a model learned",
+    "section": "Checking it honestly",
+    "text": "Checking it honestly\n\n\n\nAgainst experts: the cuts match observers’ rankings of the same videos no better than chance (p = 0.995)\n\n\nAgainst resampling: a cut at 5.14 m/s sits near Barnea’s 5.20, but only 32% of resamples recover it; we do not claim it\n\n\nAgainst a trivial model: a gas-velocity kernel (in an earlier version) splits any range into thirds; it cannot find a transition, so we removed it.\n\n\n\n\nCuts on parts of the range. Left: gas-velocity kernel; right: video kernel.\n\n\n\n\nWhat the video supports:intermittency declines steadily through churn,and one robust division near 11 m/s\n\nNo new transition criterion: that needs fixed cameras, fixed exposure and independent measurements.\n\n\n⏱ 2:00 · by 7:30. Each check changed what we could claim. A new transition criterion would need fixed cameras, fixed exposure and independent measurements. Hand over to Sush for Session 6, many small trees on heartbeats, which uses the same Euler characteristic idea with labels.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#two-kinds-of-heartbeat",
+    "href": "workshop/slides.html#two-kinds-of-heartbeat",
+    "title": "Reading what a model learned",
+    "section": "Two kinds of heartbeat",
+    "text": "Two kinds of heartbeat\nEach beat is 140 samples: normal, or an R-on-T PVC, an early beat that can trigger a dangerous rhythm.\n\n\n\n\nYour call: where in the beat do the two differ most?\n\n⏱ 1:00 · by 7:31. 469 training beats, 38% abnormal, and 4,217 test beats. Thin lines are single beats, thick lines the class means. Take answers (start, middle, end), then click: the means are farthest apart at the end, steps 132–139. Remember it: the best question will look somewhere else, because it asks about shape, not height.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#the-black-boxes-are-already-very-good",
+    "href": "workshop/slides.html#the-black-boxes-are-already-very-good",
+    "title": "Reading what a model learned",
+    "section": "The black boxes are already very good",
+    "text": "The black boxes are already very good\n\nYour call: can any of them tell a cardiologist where in the beat it looked?\n\nNo. Very accurate, and nobody can read them.\n\n\n⏱ 1:00 · by 7:32. State of the art on this task, from our paper’s Table 4: MiniROCKET and ROCKET (thousands of random convolution filters) run by us on these exact beats; the two deep-learning results are published, on normal vs all abnormal beats, so only roughly comparable. A CNN has millions of weights; ROCKET’s answer is a sum over thousands of random filters. In medicine the “where” matters: a doctor has to check the reason. So we start from the other end, the most readable model there is.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#a-beat-as-a-shape",
+    "href": "workshop/slides.html#a-beat-as-a-shape",
+    "title": "Reading what a model learned",
+    "section": "A beat as a shape",
+    "text": "A beat as a shape\n\n\n\n\n\n\nOne beat becomes 36 numbers about its shape.\n\n\n⏱ 1:30 · by 7:34. Click 1: plot each sample against the next two, (x_t, x_{t+1}, x_{t+2}), and the signal becomes a curve in 3-D (drawn here from one side). Click 2: cut its points into 6 time windows; in each, grow a ball of radius r around every point and count pieces minus loops, the Euler characteristic χ, at 6 radii. At r = 0 nothing touches, so χ is the number of points, 23 in every window: the bottom row. This is the Euler characteristic surface from our paper.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#one-question",
+    "href": "workshop/slides.html#one-question",
+    "title": "Reading what a model learned",
+    "section": "One question",
+    "text": "One question\nThe best single question, found on the training beats:\n\n\nOne question you can read: 97.8%, against 99.1–99.6% for the black boxes.\n\n\n⏱ 1:00 · by 7:34. The best single ECS cell on the training beats, as a stump (Session 3’s one question). At r = 0.1, χ is close to the number of pieces the curve breaks into in that window: where the voltage changes fast, consecutive points are far apart. The example normal beat has χ = 18 there, the abnormal one 1. It asks how the beat moves, not how high it is, so it is not where the means differ most. Classes are 62/38, so accuracy is fair here.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#boosting-weak-learners-into-a-strong-one",
+    "href": "workshop/slides.html#boosting-weak-learners-into-a-strong-one",
+    "title": "Reading what a model learned",
+    "section": "Boosting: weak learners into a strong one",
+    "text": "Boosting: weak learners into a strong one\nA weak learner is barely better than a coin flip: one stump here gets 7 of 10. Can weak learners add up to a strong one? Your call: before each round, where will the next cut go?\n\nabX = d3.range(1, 11)\nabY = [1, 1, 1, -1, -1, -1, 1, 1, 1, -1]\nabRounds = {\n  const cuts = d3.range(1.5, 10, 1);\n  let w = abX.map(() =&gt; 0.1), vote = abX.map(() =&gt; 0);\n  const out = [{w: w.slice()}];\n  for (let m = 1; m &lt;= 3; m++) {\n    let best = null;\n    for (const t of cuts) for (const left of [1, -1]) {\n      const pred = abX.map(x =&gt; x &lt; t ? left : -left);\n      const err = d3.sum(abX.map((x, i) =&gt; pred[i] !== abY[i] ? w[i] : 0));\n      if (best === null || err &lt; best.err - 1e-12) best = {err, t, left, pred};\n    }\n    const alpha = 0.5 * Math.log((1 - best.err) / best.err);\n    vote = vote.map((v, i) =&gt; v + alpha * best.pred[i]);\n    const missed = abX.filter((x, i) =&gt; best.pred[i] !== abY[i]);\n    w = w.map((wi, i) =&gt; wi * Math.exp(-alpha * abY[i] * best.pred[i]));\n    const s = d3.sum(w);\n    w = w.map(wi =&gt; wi / s);\n    out.push({...best, alpha, missed, w: w.slice(), vote: vote.slice(),\n              onMissed: d3.sum(missed.map(x =&gt; w[x - 1])),\n              wrong: abX.filter((x, i) =&gt; Math.sign(vote[i]) !== abY[i]).length});\n  }\n  return out;\n}\nviewof abRound = Inputs.radio([\"start\", \"1\", \"2\", \"3\", \"final\"], {value: \"start\", label: \"round\"})\n{\n  const fin = abRound === \"final\";\n  const m = fin ? 3 : [\"start\", \"1\", \"2\", \"3\"].indexOf(abRound), R = abRounds[m];\n  const pts = abX.map((x, i) =&gt; ({x, y: abY[i], w: fin ? 0.1 : R.w[i], miss: !fin && m &gt; 0 && R.missed.includes(x),\n                                 v: m &gt; 0 ? R.vote[i] : null}));\n  const marks = [\n    Plot.ruleY([0], {stroke: \"#8a8f98\"}),\n    Plot.rectY(pts, {x1: d =&gt; d.x - 0.35, x2: d =&gt; d.x + 0.35, y: \"w\", fill: d =&gt; d.y &gt; 0 ? \"#3a6ea5\" : \"#c0392b\", fillOpacity: 0.85}),\n    Plot.text(pts, {x: \"x\", y: d =&gt; d.w + 0.024, text: d =&gt; d.y &gt; 0 ? \"+\" : \"−\", fontSize: 26, fontWeight: \"bold\", fill: d =&gt; d.y &gt; 0 ? \"#3a6ea5\" : \"#c0392b\"}),\n    Plot.dot(pts.filter(d =&gt; d.miss), {x: \"x\", y: d =&gt; d.w + 0.024, r: 15, stroke: \"#c0392b\", strokeWidth: 3, fill: \"none\"})\n  ];\n  if (fin) marks.unshift(\n    Plot.rect(pts, {x1: d =&gt; d.x - 0.5, x2: d =&gt; d.x + 0.5, y1: 0, y2: 0.36, fill: d =&gt; d.v &gt; 0 ? \"#3a6ea5\" : \"#c0392b\", fillOpacity: 0.13}),\n    Plot.ruleX(abRounds.slice(1).map(r =&gt; r.t), {stroke: \"#1c2a3a\", strokeWidth: 2, strokeDasharray: \"6 5\"}),\n    Plot.text(pts, {x: \"x\", y: -0.05, text: d =&gt; (d.v &gt;= 0 ? \"+\" : \"−\") + Math.abs(d.v).toFixed(2), fontSize: 15, fontWeight: \"bold\", fill: \"#2e8b57\"}));\n  if (m &gt; 0 && !fin) marks.push(\n    Plot.ruleX([R.t], {stroke: \"#1c2a3a\", strokeWidth: 3, strokeDasharray: \"8 5\"}),\n    Plot.text([R.t], {x: d =&gt; d - 0.15, y: 0.335, text: () =&gt; \"says \" + (R.left &gt; 0 ? \"+\" : \"−\"), textAnchor: \"end\", fontSize: 19, fontWeight: \"bold\", fill: \"#1c2a3a\"}),\n    Plot.text([R.t], {x: d =&gt; d + 0.15, y: 0.335, text: () =&gt; \"says \" + (R.left &gt; 0 ? \"−\" : \"+\"), textAnchor: \"start\", fontSize: 19, fontWeight: \"bold\", fill: \"#1c2a3a\"}),\n    Plot.text(pts, {x: \"x\", y: -0.05, text: d =&gt; (d.v &gt;= 0 ? \"+\" : \"−\") + Math.abs(d.v).toFixed(2), fontSize: 15, fontWeight: \"bold\",\n                    fill: d =&gt; Math.sign(d.v) === d.y ? \"#2e8b57\" : \"#c0392b\"}));\n  const plot = Plot.plot({width: 600, height: 300, marginLeft: 50, marginBottom: 40, style: {fontSize: \"16px\"},\n    x: {domain: [0.4, 10.6], ticks: abX, label: \"x →\"}, y: {domain: [-0.075, 0.36], ticks: [0, 0.1, 0.2, 0.3], label: \"↑ weight\"}, marks});\n  const a = abRounds.slice(1).map(r =&gt; r.alpha.toFixed(2));\n  const panel = fin\n    ? html`&lt;div&gt;&lt;b&gt;the strong learner:&lt;/b&gt;&lt;br&gt;sign( ${a[0]}·h₁ + ${a[1]}·h₂ + ${a[2]}·h₃ )&lt;br&gt;\n        three cuts, four regions: + | − | + | −&lt;br&gt;\n        &lt;b style=\"color: #2e8b57\"&gt;all 10 right&lt;/b&gt;&lt;/div&gt;`\n    : m === 0\n    ? html`&lt;div&gt;Every point weighs &lt;b&gt;0.1&lt;/b&gt;.&lt;br&gt;No single cut separates them.&lt;/div&gt;`\n    : html`&lt;div&gt;&lt;b&gt;cut at ${R.t}&lt;/b&gt;, ${R.left &gt; 0 ? \"+\" : \"−\"} on the left&lt;br&gt;\n        misses x = ${R.missed.join(\", \")}&lt;br&gt;\n        error &lt;b&gt;${R.err.toFixed(3)}&lt;/b&gt; · its say α = &lt;b&gt;${R.alpha.toFixed(2)}&lt;/b&gt;&lt;br&gt;\n        &lt;span style=\"color: #c0392b\"&gt;weight on its misses now ${R.onMissed.toFixed(2)}&lt;/span&gt;&lt;br&gt;\n        &lt;b&gt;all stumps' votes so far: ${R.wrong} of 10 wrong&lt;/b&gt;&lt;br&gt;\n        &lt;span style=\"font-size: 0.75em; color: #8a8f98\"&gt;row under the bars: each point's Σ α·h(x)&lt;/span&gt;&lt;/div&gt;`;\n  return html`&lt;div style=\"display: flex; gap: 2em; align-items: center; justify-content: center\"&gt;\n    ${plot}&lt;div style=\"font-size: 1.25em; line-height: 1.6\"&gt;${panel}&lt;/div&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThree weak learners, none better than 70%, together get all ten right.\n\n\n⏱ 3:00 · by 7:38. Weak learner: does slightly better than a coin flip; strong learner: as accurate as you like. Whether weak can be boosted into strong was an open question (Kearns and Valiant); Schapire (1990) showed it can, and AdaBoost (Freund and Schapire, 1995) is the practical answer. The DATS 6103 worked example, live. Weights are AdaBoost’s: each round, the misses get heavier. Before each click of “round”, take a guess for the next cut. Round 1: cut at 3.5, misses 7, 8, 9; error 0.3, vote 0.42; the three misses now hold half the weight (0.50), so the same cut is a coin flip and cannot be picked again. Round 2: cut at 9.5, + on the left, misses 4, 5, 6 (light by now): error 0.214. Round 3: cut at 6.5, − on the left, misses 1, 2, 3 and 10: error 0.182, vote 0.75; the vote gets all ten right. Then “final”: the strong learner, sign(0.42 h1 + 0.65 h2 + 0.75 h3), four regions, no single stump could draw. Check x = 1: +0.42 + 0.65 − 0.75 = +0.32, so +. The row under the bars shows these running totals for every point: green when the sign is the right answer.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#adaboost-is-three-lines",
+    "href": "workshop/slides.html#adaboost-is-three-lines",
+    "title": "Reading what a model learned",
+    "section": "AdaBoost is three lines",
+    "text": "AdaBoost is three lines\n\nEvery beat starts with the same weight.\nFit a stump (Session 3) to the weighted beats, with weighted error \\(\\varepsilon\\). Its vote is \\(\\alpha = \\tfrac12\\ln\\frac{1 - \\varepsilon}{\\varepsilon}\\).\nMultiply the weight of each beat it got wrong by \\(e^{\\alpha}\\), and of each it got right by \\(e^{-\\alpha}\\); rescale; repeat.\n\nAfter every round, the beats the last stump got wrong hold exactly half the weight. The model is a weighted vote of 36 questions, each about one stretch of the beat at one scale, so it can still be read.\n\n⏱ 1:00 · by 7:38. The recipe behind the last slide, now on the beats (Freund and Schapire, 1995).",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#how-boosting-helps-our-heartbeats",
+    "href": "workshop/slides.html#how-boosting-helps-our-heartbeats",
+    "title": "Reading what a model learned",
+    "section": "How boosting helps our heartbeats",
+    "text": "How boosting helps our heartbeats\n36 weak learners: 98.6%, within a point of the black boxes.\n\n\nNearly black-box accuracy, and every question can be read.\n\n\n⏱ 1:00 · by 7:40. AdaBoost by hand, 36 rounds on the ECS features; scikit-learn’s AdaBoostClassifier picks the same 36 stumps with every vote doubled (it leaves out the ½), which changes no prediction. Adding up each stump’s vote by the cell it asks about: the heaviest cell is the one question from before, window 5 at r = 0.1. AUC 0.999.\n\n\n→ Notebook B, on the site: the same steps on all 4,686 beats, for home.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#what-did-the-model-learn-in-engineering-terms",
+    "href": "workshop/slides.html#what-did-the-model-learn-in-engineering-terms",
+    "title": "Reading what a model learned",
+    "section": "What did the model learn, in engineering terms?",
+    "text": "What did the model learn, in engineering terms?\n\n\n\n\n\n\n\n\n\n\nMachines\nFlow video\nHeartbeats\n\n\n\n\nWhat we read\nthresholds and coefficient signs\nwhere the groups fall along gas velocity\none stretch of the beat at one scale\n\n\nThe baseline\n“never fails”: 97% accurate too\nthe dark area of the same frames\nthe black boxes: 99.1–99.6%\n\n\n\nRead the model, and compare it with a plain baseline.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#what-to-learn-next",
+    "href": "workshop/slides.html#what-to-learn-next",
+    "title": "Reading what a model learned",
+    "section": "What to learn next",
+    "text": "What to learn next\n\nThe book: An Introduction to Statistical Learning, with Applications in Python, free at statlearning.com. Chapters 2, 4, 8 and 12 extend tonight.\nThe library: scikit-learn’s user guide, at scikit-learn.org.\nPractice: pick a dataset from your own field and ask the question an engineer would ask of it.\nExtra case study on the site: seismic hazards in a coal mine.",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  },
+  {
+    "objectID": "workshop/slides.html#thank-you",
+    "href": "workshop/slides.html#thank-you",
+    "title": "Reading what a model learned",
+    "section": "Thank you",
+    "text": "Thank you\nEvery notebook stays up at smajhi.com/mtech-ml.\nSushovan Majhi · Atish Mitra (amitra@mtech.edu) · Raja Nagisetty",
+    "crumbs": [
+      "Workshop, Thu Dec 10",
+      "Reading what a model learned"
+    ]
+  }
+]
