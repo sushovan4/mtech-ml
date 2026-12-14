@@ -1,0 +1,85 @@
+/* Punch lines: a highlighted box that rises into view, then a marker sweeps its key words.
+   Use  ::: {.punchline .fragment}  ...  [key words]{.hl}  ...  :::  (or without .fragment). */
+.reveal .punchline {
+  margin-top: 0.55em;
+  padding: 0.45em 0.8em;
+  border-left: 8px solid #c0392b;
+  border-radius: 6px;
+  background: #fff8e6;
+  color: #1c2a3a;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.reveal .punchline p { margin: 0.15em 0; }
+.reveal .slides section .fragment.punchline {
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+.reveal .slides section .fragment.punchline.visible { transform: none; }
+.reveal .punchline .hl {
+  background-image: linear-gradient(transparent 58%, #ffd54f 58%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.7s ease 0.35s;
+}
+/* sweep when the slide arrives (static punch line) or when the punch line is clicked in */
+.reveal section.present .punchline:not(.fragment) .hl,
+.reveal section .punchline.fragment.visible .hl { background-size: 100% 100%; }
+/* anything still hidden behind a click waits: a clause of the punch line, or the whole answer */
+.reveal section .fragment:not(.visible) .punchline .hl,
+.reveal section .punchline .fragment:not(.visible) .hl { background-size: 0% 100%; }
+
+/* Feature tags: the inputs a model sees, styled like the input boxes in the black-box figures. */
+.reveal .feature {
+  display: inline-block;
+  margin: 0.08em 0.12em;
+  padding: 0.04em 0.45em;
+  border: 2px solid #3a6ea5;
+  border-radius: 7px;
+  background: #e8f0f8;
+  color: #1c2a3a;
+  font-weight: 600;
+}
+
+/* Stacked figure rows (the black box, three ways): no paragraph gaps between them. */
+.reveal .rows p { margin: 0; line-height: 0; }
+
+/* the live confusion matrix on "Turn the dial" */
+.reveal table.cmtable td { font-size: 1.15em; padding: 0.35em 0.7em; }
+
+/* four-box scorecard: one row per click */
+.reveal table.scoretable { font-size: 0.95em; margin-top: 0.3em; }
+.reveal table.scoretable th, .reveal table.scoretable td { padding: 0.32em 0.6em; }
+.reveal table.scoretable td:nth-child(2), .reveal table.scoretable td:nth-child(3),
+.reveal table.scoretable td:nth-child(4), .reveal table.scoretable th:nth-child(2),
+.reveal table.scoretable th:nth-child(3), .reveal table.scoretable th:nth-child(4) { text-align: center; }
+.reveal table.scoretable th { white-space: nowrap; }
+
+/* Session 3: a cue to switch to the notebook */
+.reveal .nbcue { font-size: 0.62em; color: #3a6ea5; margin-top: 0.5em; }
+/* Session 3: the closing comparison */
+.reveal table.goodfor { font-size: 0.82em; margin-top: 0.2em; }
+.reveal table.goodfor th { text-align: center; vertical-align: bottom; }
+.reveal table.goodfor td { padding: 0.45em 0.7em; vertical-align: top; }
+.reveal table.goodfor td:first-child { font-weight: bold; color: #1c2a3a; white-space: nowrap; }
+
+/* Fit classes: shrink a slide's body (not its title) to keep it inside the frame. */
+.reveal .slides section.fit95 > *:not(h2):not(aside):not(.nbcue) { font-size: 0.95em; }
+.reveal .slides section.fit90 > *:not(h2):not(aside):not(.nbcue) { font-size: 0.9em; }
+.reveal .slides section.fit85 > *:not(h2):not(aside):not(.nbcue) { font-size: 0.85em; }
+
+/* Icons: a speech bubble with "?" for Your call, a pointer for Your turn, a laptop for notebook cues. */
+.reveal strong.yc::before, .reveal h2.yc-title::before, .reveal strong.yt::before, .reveal .nbcue > p:first-child::before {
+  content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: 0.28em;
+  vertical-align: -0.17em; background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+.reveal h2.yc-title::before { width: 0.78em; height: 0.78em; margin-right: 0.22em; vertical-align: -0.04em; }
+.reveal strong.yc::before, .reveal h2.yc-title::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23d08b1c'/><path d='M9.4 7.9a2.6 2.6 0 1 1 3.9 2.3c-.8.4-1.3 1-1.3 1.8v.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/><circle cx='12' cy='14.7' r='1.15' fill='white'/></svg>");
+}
+.reveal strong.yt::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 2.5l13.5 7.2-5.8 1.6 3.6 6.4-2.6 1.5-3.6-6.4-4.1 4.4z' fill='%233a6ea5' stroke='%233a6ea5' stroke-width='1' stroke-linejoin='round'/></svg>");
+}
+.reveal .nbcue > p:first-child::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='4' width='16' height='11' rx='1.5' fill='none' stroke='%233a6ea5' stroke-width='2'/><path d='M2 18.5h20' stroke='%233a6ea5' stroke-width='2.4' stroke-linecap='round'/><path d='M8.5 8.5l2.5 2-2.5 2M12.5 12.5h3' fill='none' stroke='%233a6ea5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
